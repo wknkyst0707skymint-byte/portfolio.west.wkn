@@ -1,0 +1,59 @@
+/* ============================================================
+   作品ページ（HTMLで作ったスライド）の見た目
+   ・1枚のスライドは 1920×1080 のキャンバス。文字は本物のテキスト。
+   ・同じ役割のものは同じクラスを使い回します（見出し＝h3、本文＝p など）。
+   ============================================================ */
+:root {
+  --mint: #f2fffe;                 /* うすいミント色（背景パネル） */
+  --font: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+}
+
+.slide { position: absolute; inset: 0; background: #fff; font-family: var(--font); color: #000; overflow: hidden; }
+.slide[hidden] { display: none; }
+.slide img { display: block; }
+.slide figure { margin: 0; }
+
+/* 文字の部品：見出し（h3）・小見出し（h4）・本文（p） */
+.slide h3 { margin: 0 0 30px; font-size: 32px; font-weight: 600; line-height: 39px; }
+.slide h4 { margin: 0; font-size: 26px; font-weight: 500; line-height: 40px; }
+.slide p  { margin: 0; font-size: 24px; font-weight: 400; line-height: 40px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 左右どちらかに文字を置く、縦並びのまとまり（コラム） */
+.col-text { position: absolute; display: flex; flex-direction: column; }
+
+/* 制作概要：項目（dt）と内容（dd）を横に並べる */
+.spec { margin: 0; display: flex; flex-direction: column; gap: 35px; width: 549px; }
+.spec > div { display: flex; gap: 20px; align-items: center; }
+.spec dt { flex: 0 0 144px; font-size: 24px; font-weight: 500; line-height: 29px; }
+.spec dd { margin: 0; flex: 1; font-size: 24px; line-height: 29px; }
+
+/* ---------- 表紙ページ（タイトル）---------- */
+.slide--cover::before, .slide--cover::after { content: ""; position: absolute; left: 0; right: 0; height: 104px; background: var(--mint); }
+.slide--cover::before { top: 0; }
+.slide--cover::after  { bottom: 0; }
+.photo-wide { position: absolute; left: 155px; top: 244px; }
+.slide-title { position: absolute; left: 544px; top: 736px; width: 832px; margin: 0; text-align: center; font-size: 64px; font-weight: 400; line-height: 100px; }
+
+/* ---------- 左に文字・右に画像 ---------- */
+.slide--split-left::before { content: ""; position: absolute; left: 0; top: 0; width: 819px; height: 1080px; background: var(--mint); }
+.slide--split-left .col-text { left: 103px; top: 145px; width: 614px; gap: 135px; }
+.rough { position: absolute; left: 926px; top: 134px; }
+.rough figcaption { padding-left: 4px; font-size: 32px; line-height: 40px; height: 40px; }
+.train { position: absolute; left: 1189px; top: 374px; }
+
+/* ---------- 左に画像・右に文字 ---------- */
+.slide--split-right::after { content: ""; position: absolute; left: 960px; top: 0; width: 960px; height: 1080px; background: var(--mint); }
+.photo-half { position: absolute; left: 0; top: 0; width: 960px; height: 1080px; z-index: 1; }
+.photo-half img { width: 100%; height: 100%; object-fit: cover; }
+.slide--split-right .col-text { z-index: 2; left: 1078px; top: 63px; width: 723px; gap: 45px; }
+.stack { display: flex; flex-direction: column; gap: 15px; }
+
+/* ページが切り替わるときの動き（style.css の動きと同じもの） */
+.slide.in-next  { animation: inNext .35s ease-out; }
+.slide.in-prev  { animation: inPrev .35s ease-out; }
+.slide.in-cover { animation: inCover .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .slide.in-next, .slide.in-prev, .slide.in-cover { animation: none; } }
+
+/* 1行だけの短い本文（Figmaでは行間が「自動」だった箇所） */
+.slide p.lh-auto { line-height: 29px; }

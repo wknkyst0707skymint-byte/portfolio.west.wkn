@@ -39,7 +39,7 @@
 .slide--split-left::before { content: ""; position: absolute; left: 0; top: 0; width: 819px; height: 1080px; background: var(--mint); }
 .slide--split-left .col-text { left: 103px; top: 145px; width: 614px; gap: 135px; }
 .rough { position: absolute; left: 926px; top: 134px; }
-.rough figcaption { padding-left: 4px; font-size: 32px; line-height: 40px; height: 40px; }
+.rough figcaption { padding-left: 4px; font-size: 32px; line-height: 40px; height: 50px; }
 .train { position: absolute; left: 1189px; top: 374px; }
 
 /* ---------- 左に画像・右に文字 ---------- */

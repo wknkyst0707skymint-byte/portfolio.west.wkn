@@ -1,0 +1,55 @@
+/* 画面全体を 1920×1080 の「ステージ」として作り、画面サイズに合わせて拡大縮小します。 */
+:root { --bg: #f2fffe; --ink: #000; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--bg); overflow: hidden; }
+body { font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; color: var(--ink); -webkit-text-size-adjust: 100%; }
+
+#viewport { position: fixed; inset: 0; background: var(--bg); overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; background: var(--bg); overflow: hidden; }
+.screen { position: absolute; inset: 0; }
+.screen[hidden] { display: none; }
+
+/* ---- 表紙 ---- */
+#windows { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#windows-bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; user-select: none; -webkit-user-drag: none; }
+
+/* クリックできる窓：同じ画像を窓の位置で切り出して重ね、ホバーで少し拡大して浮かせます。 */
+.win { position: absolute; width: 200px; height: 200px; display: block; cursor: pointer;
+  background-image: url("../assets/cover-bg.jpg"); background-repeat: no-repeat; background-size: 1920px 1080px;
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease; will-change: transform; outline: none; }
+.win:hover, .win:focus-visible { transform: translateY(-8px) scale(1.07); box-shadow: 0 18px 34px rgba(0,0,0,.28); z-index: 5; }
+.win:focus-visible { outline: 4px solid #1b6ef3; outline-offset: 4px; }
+
+.title { position: absolute; left: 1178px; top: 167px; margin: 0; font: 400 96px/116px "Inter", sans-serif; }
+.name { position: absolute; left: 1507px; top: 296px; margin: 0; font: 400 40px/48px "Inter", "Noto Sans JP", sans-serif; white-space: nowrap; }
+
+#toc { position: absolute; left: 1098px; top: 508px; display: flex; flex-direction: column; gap: 11px; }
+#toc a { display: flex; align-items: flex-start; font-size: 32px; line-height: 48px; color: inherit; text-decoration: none; white-space: pre-line; padding: 0 8px; margin: 0 -8px; border-radius: 6px; transition: background-color .2s; }
+#toc a .no { flex: 0 0 95px; }
+#toc a:nth-child(3) { line-height: 45px; padding-top: 4.5px; margin-bottom: 4.5px; }
+#toc a:nth-child(7) { line-height: 39px; padding-top: 4.5px; }  /* 2行の項目の分だけ、元のデザインに合わせて少し空ける */
+#toc a:hover, #toc a:focus-visible { background: rgba(0,0,0,.07); outline: none; }
+
+/* ---- 作品ページ ---- */
+#viewer { background: #fff; }
+#page { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; user-select: none; -webkit-user-drag: none; }
+#page.in-next { animation: inNext .35s ease-out; }
+#page.in-prev { animation: inPrev .35s ease-out; }
+@keyframes inNext { from { transform: translateX(48px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes inPrev { from { transform: translateX(-48px); opacity: 0; } to { transform: none; opacity: 1; } }
+#page.in-cover { animation: inCover .35s ease-out; }
+@keyframes inCover { from { opacity: 0; } to { opacity: 1; } }
+
+/* 右半分＝次へ、左半分＝前へ。カーソルを矢印にして、押せる向きを知らせます。 */
+#viewer.go-prev, #viewer.go-prev * { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><circle cx='24' cy='24' r='22' fill='white' fill-opacity='.9' stroke='black' stroke-opacity='.25'/><path d='M27 14 17 24l10 10' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") 24 24, w-resize; }
+#viewer.go-next, #viewer.go-next * { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><circle cx='24' cy='24' r='22' fill='white' fill-opacity='.9' stroke='black' stroke-opacity='.25'/><path d='M21 14l10 10-10 10' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/></svg>") 24 24, e-resize; }
+
+/* ---- 縦向きスマホ向けの案内 ---- */
+#rotate-hint { position: fixed; inset: 0; z-index: 10; background: rgba(242,255,254,.96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; font-size: 18px; line-height: 1.7; }
+#rotate-hint[hidden] { display: none; }
+#rotate-hint button { font: inherit; font-size: 15px; padding: 10px 20px; border: 1px solid #000; background: #fff; border-radius: 999px; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .win, #toc a { transition: none; }
+  #page.in-next, #page.in-prev, #page.in-cover { animation: none; }
+}

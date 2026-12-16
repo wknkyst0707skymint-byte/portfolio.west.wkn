@@ -1,5 +1,5 @@
 /* 画面全体を 1920×1080 の「ステージ」として作り、画面サイズに合わせて拡大縮小します。 */
-:root { --bg: #f2fffe; --ink: #000; }
+:root { --bg: #f2fffe; --ink: #26343f; }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; background: var(--bg); overflow: hidden; }
 body { font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; color: var(--ink); -webkit-text-size-adjust: 100%; }
@@ -47,7 +47,7 @@ body { font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Go
 /* ---- 縦向きスマホ向けの案内 ---- */
 #rotate-hint { position: fixed; inset: 0; z-index: 10; background: rgba(242,255,254,.96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; text-align: center; font-size: 18px; line-height: 1.7; }
 #rotate-hint[hidden] { display: none; }
-#rotate-hint button { font: inherit; font-size: 15px; padding: 10px 20px; border: 1px solid #000; background: #fff; border-radius: 999px; cursor: pointer; }
+#rotate-hint button { font: inherit; font-size: 15px; padding: 10px 20px; border: 1px solid #26343f; background: #fff; border-radius: 999px; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
   .win, #toc a { transition: none; }

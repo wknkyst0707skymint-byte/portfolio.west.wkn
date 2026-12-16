@@ -8,7 +8,7 @@
   --font: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
 }
 
-.slide { position: absolute; inset: 0; background: #fff; font-family: var(--font); color: #000; overflow: hidden; }
+.slide { position: absolute; inset: 0; background: #fff; font-family: var(--font); color: #26343f; overflow: hidden; }
 .slide[hidden] { display: none; }
 .slide img { display: block; }
 .slide figure { margin: 0; }

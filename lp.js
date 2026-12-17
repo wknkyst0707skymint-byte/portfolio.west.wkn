@@ -250,6 +250,15 @@
       window.scrollTo({ top: top + st.at[1] * k - window.innerHeight * 0.5, behavior: reduce ? 'auto' : 'smooth' });
     });
   });
-  layoutCards(); kick();
-  window.addEventListener('load', function () { layoutCards(); kick(); });
+  /* スライド版から「#back-作品番号」でもどってきたときは、その作品の場所に猫を置いて、ポーズから始める */
+  function restoreFromSlides() {
+    var m = location.hash.match(/^#back-(\d+)$/);
+    if (!m || !STOPS[+m[1] + 1] || +m[1] < 1) return;
+    var st = STOPS[+m[1] + 1], k = map.clientWidth / 400;
+    curY = tgtY = st.y; tgtStop = st;
+    var top = map.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo(0, Math.max(0, top + st.at[1] * k - window.innerHeight * 0.5));
+  }
+  layoutCards(); restoreFromSlides(); kick();
+  window.addEventListener('load', function () { layoutCards(); restoreFromSlides(); kick(); });
 })();

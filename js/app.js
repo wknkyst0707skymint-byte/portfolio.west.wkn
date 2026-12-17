@@ -51,20 +51,17 @@
   }
 
   function go(hash) { if (location.hash !== hash) location.hash = hash; else route(); }
-  // 作品1の1ページ目から、作品7の最後のページまで、1本につながっています。最後の「次へ」でLPにもどります。
-  var seq = [];
-  D.works.forEach(function (w, i) { for (var p = 1; p <= w.pages; p++) seq.push([i + 1, p]); });
-  function pos() { for (var i = 0; i < seq.length; i++) if (seq[i][0] === cur.work && seq[i][1] === cur.page) return i; return 0; }
-  function goLP() { location.href = LP; }
+  // 作品ごとに、最後のページで「次へ」を押すと、LPにもどります(最初のページで「前へ」、Escキーでも同じ)。
+  // LPでは、その作品の場所に猫がいる状態で表示されます。
+  function goLP() { location.href = LP + (cur.work ? "#back-" + cur.work : ""); }
   function next() {
-    var i = pos();
-    if (i >= seq.length - 1) { goLP(); return; }
-    go("#/" + seq[i + 1][0] + "/" + seq[i + 1][1]);
+    var n = D.works[cur.work - 1].pages;
+    if (cur.page >= n) { goLP(); return; }
+    go("#/" + cur.work + "/" + (cur.page + 1));
   }
   function prev() {
-    var i = pos();
-    if (i <= 0) { goLP(); return; }
-    go("#/" + seq[i - 1][0] + "/" + seq[i - 1][1]);
+    if (cur.page <= 1) { goLP(); return; }
+    go("#/" + cur.work + "/" + (cur.page - 1));
   }
   var lastDir = "cover";
 

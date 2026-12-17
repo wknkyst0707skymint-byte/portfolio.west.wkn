@@ -1,0 +1,60 @@
+:root { --ink: #26343F; --paper: #f5fbf8; --bar-h: 52px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.15  0 0 0 0 0.2  0 0 0 0 0.25  0 0 0 0.05 0'/></filter><rect width='240' height='240' filter='url(%23p)'/></svg>");
+}
+.bar { position: fixed; z-index: 20; top: 0; left: 0; right: 0; height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; background: rgba(245,251,248,.88); backdrop-filter: blur(6px); }
+.bar__name { font-weight: 700; letter-spacing: .04em; }
+.bar nav { display: flex; gap: 8px; }
+.bar a { color: var(--ink); text-decoration: none; font-size: 14px; padding: 7px 14px; border: 1px solid rgba(38,52,63,.35); border-radius: 999px; background: #fff8; }
+.bar a:hover { background: #fff; }
+
+#world { display: flex; justify-content: center; padding-top: var(--bar-h); }
+#map { position: relative; width: 100%; max-width: 520px; }
+#svg { display: block; width: 100%; height: auto; }
+
+#cat { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 5; will-change: transform; pointer-events: none; }
+.cat__rot { position: absolute; left: 0; top: 0; width: 0; height: 0; filter: drop-shadow(0 3px 3px rgba(38,52,63,.2)); }
+.cat__rot .w { position: absolute; left: -22px; top: -70px; display: block; visibility: hidden; }
+.cat__rot .w.on { visibility: visible; }
+#cat.posing .cat__rot { opacity: 0; transition: opacity .35s ease-out; }   /* ポーズが出るとき、歩く猫はすっと消える */
+.pose { position: absolute; z-index: 4; left: 0; top: 0; display: block; transform: translate(-50%, -50%); filter: drop-shadow(0 3px 3px rgba(38,52,63,.2)); animation: popin .5s ease-out; }
+.pose[hidden] { display: none; }
+@keyframes popin { from { opacity: 0; transform: translate(-50%, -46%) scale(.86); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+
+/* ホバーでにじむ水彩 */
+.bleed { opacity: 0; transition: opacity 1.4s ease-out; pointer-events: none; }
+.bleed .b { transform-box: fill-box; transform-origin: center; transform: scale(.12); transition: transform 1.8s cubic-bezier(.18,.7,.2,1); }
+.bleed.on { opacity: 1; transition-duration: .7s; }
+.bleed.on .b { transform: scale(1); }
+.stop-hit { fill: transparent; cursor: pointer; }
+
+.stop-dot { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
+.stop-num { font: 700 11px "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+
+#cards { position: absolute; inset: 0; pointer-events: none; }
+.card {
+  position: absolute; width: 46%; padding: 14px 14px 16px; border-radius: 14px;
+  background: rgba(255,255,255,.92); box-shadow: 0 6px 22px rgba(38,52,63,.14);
+  opacity: 0; transform: translateY(12px) scale(.98); transition: opacity .5s, transform .5s; pointer-events: none;
+}
+.card.on { opacity: 1; transform: none; pointer-events: auto; }
+.card__no { font-size: 12px; letter-spacing: .12em; opacity: .7; margin: 0 0 4px; }
+.card__ttl { font-size: 15px; font-weight: 700; line-height: 1.5; margin: 0 0 8px; }
+.card__txt { font-size: 12.5px; line-height: 1.7; margin: 0 0 10px; }
+.card a { display: inline-block; font-size: 13px; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid currentColor; }
+.card--hero { width: 62%; }
+.card--hero .card__ttl { font-size: 22px; letter-spacing: .08em; }
+.foot { text-align: center; font-size: 12px; opacity: .6; margin: 12px 16px 28px; }
+
+@media (min-width: 700px) { .card { width: 44%; } .card__ttl { font-size: 17px; } .card__txt { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card, .bleed, .bleed .b { transition: none !important; }
+  .pose { animation: none; }
+  #cat.posing .cat__rot { transition: none; }
+}

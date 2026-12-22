@@ -16,14 +16,26 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lp.css?v=4">
+<link rel="stylesheet" href="css/site-header.css">
+<link rel="stylesheet" href="lp.css?v=8">
 </head>
-<body>
-<header class="bar">
-  <span class="bar__name">portfolio nishihara</span>
-  <nav>
-    <a href="#stop-2" data-jump="2">作品一覧</a>
-    <a href="#stop-9" data-jump="9">連絡先</a>
+<body id="top">
+<!-- ▼ サイト共通のヘッダー(作品ページと同じもの)。左:サイト名 / 右:作品一覧(マウスを乗せる・タップすると、WORK01〜07の題名が開きます) -->
+<header class="site-header">
+  <a class="site-header__name" href="index.html">portfolio nishihara</a>
+  <nav class="works-menu" aria-label="作品一覧">
+    <button class="works-menu__button" type="button" aria-expanded="false" aria-controls="works-menu-panel">作品一覧</button>
+    <div class="works-menu__panel" id="works-menu-panel">
+      <ul class="works-menu__list">
+        <li><a class="works-menu__link" href="work01.html"><span class="works-menu__no">WORK 01</span>江戸川DUCKカヌークラブ ロゴ</a></li>
+        <li><a class="works-menu__link" href="work02.html"><span class="works-menu__no">WORK 02</span>ヒューマンアカデミー 友達紹介カード</a></li>
+        <li><a class="works-menu__link" href="work03.html"><span class="works-menu__no">WORK 03</span>ヒューマンアカデミー銀座校 キャリアコンサルタント養成講座バナー</a></li>
+        <li><a class="works-menu__link" href="work04.html"><span class="works-menu__no">WORK 04</span>ヒューマンアカデミー銀座校 掲示板ラベル</a></li>
+        <li><a class="works-menu__link" href="work05.html"><span class="works-menu__no">WORK 05</span>カヌー選手名刺掲載用 写真のレタッチ、差し替え</a></li>
+        <li><a class="works-menu__link" href="work06.html"><span class="works-menu__no">WORK 06</span>ヒューマンアカデミー銀座校 SNS投稿・運用</a></li>
+        <li><a class="works-menu__link" href="work07.html"><span class="works-menu__no">WORK 07</span>校舎黒板作品、 ヒューマンアカデミー銀座校チラシ</a></li>
+      </ul>
+    </div>
   </nav>
 </header>
 
@@ -57,6 +69,7 @@
       </defs>
       <g id="scenery"></g>
       <path id="route-guide" fill="none" stroke="#26343F" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <g id="branches"></g>
       <g id="bleeds"></g>
       <g id="stops"></g>
     </svg>
@@ -76,7 +89,10 @@
   </div>
 </main>
 
-<p class="foot">※動きの試作です。絵と文章は、仮のものです。</p>
-<script src="lp.js?v=4"></script>
+<!-- ▼ ページの先頭へ戻るボタン(画面の右下に固定) -->
+<a class="page-top" href="#top" aria-label="ページの先頭へ戻る"><span class="page-top__icon" aria-hidden="true"></span><span class="page-top__label">TOP</span></a>
+
+<script src="js/site-nav.js"></script>   <!-- 作品一覧メニューの開閉 -->
+<script src="lp.js?v=8"></script>          <!-- 散歩する猫と、カードの動き -->
 </body>
 </html>

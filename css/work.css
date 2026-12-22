@@ -190,7 +190,9 @@ html.lightbox-open { overflow: hidden; }            /* 拡大中は、うしろ�
 }
 .lightbox[open] { display: flex; }
 .lightbox__img {
-  max-width: 100%; max-height: 100%; object-fit: contain;
+  /* どの画像も、画面の横幅いっぱい(100%)にそろえます。WORK01のTシャツ(web_w01_012)をタップしたときの大きさが基準です。
+     縦に長くて画面に入らない画像だけ、縦が収まる大きさまで、小さくなります(max-height) */
+  width: 100%; height: auto; max-height: 100%; object-fit: contain;
   touch-action: pinch-zoom;                          /* 2本指で、さらに拡大できる */
 }
 .lightbox__close {

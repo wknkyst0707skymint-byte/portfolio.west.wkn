@@ -161,7 +161,8 @@ p { margin: 0; }
   .text-with-image, .rough { flex-direction: column; gap: 16px; }
   .text-with-image > .figure, .rough__text, .rough__image { width: 100%; }
   .text-with-image--stack > .figure { width: 100%; max-width: 340px; }
-  .before-after__row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* スマホ:表と裏を、縦に並べる(横に2枚並べると、横長の表の画像が小さくなりすぎるため)。2列に戻すときは、1fr を「1fr 1fr」にします */
+  .before-after__row { grid-template-columns: 1fr; gap: 10px; }
   .before-after__row > .tag { grid-column: 1 / -1; }
   .before-after__row--before .before-after__cell--front .img,
   .before-after__row--before .before-after__cell--back .img { width: 100%; }
@@ -180,6 +181,7 @@ p { margin: 0; }
    ===================================================================== */
 @media (max-width: 699px) {
   .work img { cursor: zoom-in; }                    /* タップできることを示す */
+  .work [data-lightbox="off"] img, .work[data-lightbox="off"] img { cursor: default; }   /* 拡大しない画像は、ふつうのカーソル */
 }
 html.lightbox-open { overflow: hidden; }            /* 拡大中は、うしろのページを動かさない */
 .lightbox {

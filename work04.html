@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- =====================================================================
+  work04.html … 作品の詳細ページ(WORK 04)
+  ページの流れ:題名 → ヒーロー画像 → 制作概要 → 番号つきの手順(タイムライン) → 散歩にもどる
+  見た目は css/work.css(+ ヘッダーは css/site-header.css)で決めています。
+  ■ 画像の style="--ratio:幅 / 高さ; --w:幅" について
+     --ratio … 画像の縦横の比率。画像を読み込む前に場所を確保して、表示がガタつかないようにします。
+     --w     … 横に並べるとき、その画像が使う幅の比率。数字を大きくすると、その画像だけ広くなります。
+  ■ 画像のファイル:images-1 / images-2 / images-3 の中にあります(GitHubの100ファイル制限のため、フォルダを分けています)。
+  ===================================================================== -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORK 04 ヒューマンアカデミー銀座校 掲示板ラベル | portfolio nishihara</title>
+<meta name="description" content="WORK 04:ヒューマンアカデミー銀座校 掲示板ラベル(portfolio nishihara)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/site-header.css">
+<link rel="stylesheet" href="css/work.css">
+</head>
+<body class="work-page" id="top" data-work="04">
+<!-- ▼ サイト共通のヘッダー(左:サイト名 / 右:作品一覧。作品一覧にマウスを乗せる・タップすると、WORK01〜07の題名が開きます) -->
+<header class="site-header">
+  <a class="site-header__name" href="index.html">portfolio nishihara</a>
+  <nav class="works-menu" aria-label="作品一覧">
+    <button class="works-menu__button" type="button" aria-expanded="false" aria-controls="works-menu-panel">作品一覧</button>
+    <div class="works-menu__panel" id="works-menu-panel">
+      <ul class="works-menu__list">
+        <li><a class="works-menu__link" href="work01.html"><span class="works-menu__no">WORK 01</span>江戸川DUCKカヌークラブ ロゴ</a></li>
+        <li><a class="works-menu__link" href="work02.html"><span class="works-menu__no">WORK 02</span>ヒューマンアカデミー 友達紹介カード</a></li>
+        <li><a class="works-menu__link" href="work03.html"><span class="works-menu__no">WORK 03</span>ヒューマンアカデミー銀座校 キャリアコンサルタント養成講座バナー</a></li>
+        <li><a class="works-menu__link" href="work04.html"><span class="works-menu__no">WORK 04</span>ヒューマンアカデミー銀座校 掲示板ラベル</a></li>
+        <li><a class="works-menu__link" href="work05.html"><span class="works-menu__no">WORK 05</span>カヌー選手名刺掲載用 写真のレタッチ、差し替え</a></li>
+        <li><a class="works-menu__link" href="work06.html"><span class="works-menu__no">WORK 06</span>ヒューマンアカデミー銀座校 SNS投稿・運用</a></li>
+        <li><a class="works-menu__link" href="work07.html"><span class="works-menu__no">その他</span>校舎黒板作品、 ヒューマンアカデミー銀座校チラシ</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main class="work">
+  <!-- ▼ ページ上部の戻るボタン(Figmaのclose-barと同じ。作品一覧ではなくマップへ戻ります) -->
+  <a class="back-link back-link--top" href="index.html#back-4">← 散歩にもどる</a>
+  <!-- ▼ 作品の番号と題名 -->
+  <header class="work-header">
+    <p class="work-header__no">
+      WORK 04
+    </p>
+    <h1 class="work-header__title">
+      ヒューマンアカデミー銀座校<br>掲示板ラベル
+    </h1>
+  </header>
+  <!-- ▼ ヒーロー画像(ページの最初に見せる、いちばん大きな画像) -->
+  <div class="hero">
+    <figure class="figure">
+      <img class="img img--cover" src="images-1/work04/web_w04_001.jpg" alt="掲示板ラベルのデザイン" width="1044" height="263" loading="eager" decoding="async" style="--ratio:1044 / 263">
+    </figure>
+  </div>
+  <!-- ▼ 制作概要(担当範囲・使用ツールなど。<dl>は「項目:内容」のリスト) -->
+  <section class="overview" aria-labelledby="overview-heading">
+    <h2 class="block__heading" id="overview-heading">
+      制作概要
+    </h2>
+    <dl class="spec">
+      <div class="spec__row">
+        <dt>
+          制作区分
+        </dt>
+        <dd>
+          業務内制作(社内依頼)
+        </dd>
+      </div>
+      <div class="spec__row">
+        <dt>
+          担当範囲
+        </dt>
+        <dd>
+          企画、ヒアリング、デザイン<br>入稿データ作成、印刷
+        </dd>
+      </div>
+      <div class="spec__row">
+        <dt>
+          制作期間
+        </dt>
+        <dd>
+          1日(実働 約4時間)
+        </dd>
+      </div>
+      <div class="spec__row">
+        <dt>
+          使用ツール
+        </dt>
+        <dd>
+          Illustrator、Gemini(画像生成)
+        </dd>
+      </div>
+    </dl>
+  </section>
+  <!-- ▼ タイムライン:①②③…の手順が、点線で上から下へつながります。手順どうしの間隔は css/work.css の .timeline の gap で変えられます -->
+  <ol class="timeline">
+    <!-- ▼ 手順1つぶん(左:番号の丸 / 右:内容) -->
+    <li class="step">
+      <span class="step__marker" aria-hidden="true">1</span>
+      <div class="step__body">
+        <section class="block">
+          <h2 class="block__heading">
+            依頼背景・課題
+          </h2>
+          <p>
+            受講生にセミナーや就職情報などを届ける方法として、来校者向けの掲示板を設置することになりました。専用の場所がなく通路を使うため、「ここは掲示板だ」と一目で分かるラベルが必要でした。
+          </p>
+        </section>
+        <section class="block">
+          <h2 class="block__heading">
+            ターゲット・ペルソナ
+          </h2>
+          <p>
+            校舎を利用する受講生、来校者(社会人)
+          </p>
+        </section>
+      </div>
+    </li>
+    <li class="step">
+      <span class="step__marker" aria-hidden="true">2</span>
+      <div class="step__body">
+        <!-- ▼ ラフ案:左に見出しとコメント、右に画像(スマホでは縦に並びます) -->
+        <div class="rough">
+          <div class="rough__text">
+            <h2 class="block__heading">
+              ラフ
+            </h2>
+            <p class="rough__comment">
+              情報置き場という意味でInformation stationを採用しました。stationから駅を連想させ、汽車を描いていた遊び心を採用しました。
+            </p>
+          </div>
+          <div class="rough__image">
+            <img class="img img--cover" src="images-1/work04/web_w04_002.jpg" alt="ラフ" width="360" height="301" loading="lazy" decoding="async" style="--ratio:360 / 301">
+          </div>
+        </div>
+      </div>
+    </li>
+    <li class="step">
+      <span class="step__marker" aria-hidden="true">3</span>
+      <div class="step__body">
+        <section class="block">
+          <h2 class="block__heading">
+            コンセプト・デザインの工夫
+          </h2>
+          <p>
+            上品さの中に遊び心を持たせ、掲示板に興味をもってもらうことをねらいました。
+          </p>
+          <div class="stack" style="--gap:20px">
+            <div class="point">
+              <h3 class="point__heading">
+                進め方
+              </h3>
+              <p>
+                ラフ案の段階からスタッフと案を出し合い、希望の「Information station」の表記を取り入れました。
+              </p>
+            </div>
+            <div class="point">
+              <h3 class="point__heading">
+                アイコン、遊び心
+              </h3>
+              <p>
+                「ヒューマンアカデミー」のHAと、銀座校のメールアドレスで使うginを組み合わせ、校舎独自のアイコンにしました。HとAの横ラインを延ばし、「Information station」を二段にして、陸橋を汽車が走るイメージにしました。情報の中を汽車が走る表現です。
+              </p>
+            </div>
+            <div class="point">
+              <h3 class="point__heading">
+                配色、フォント
+              </h3>
+              <p>
+                主役は掲示物なので、目立ちすぎない黒にしました。廊下の壁が白いため、黒でも十分に認識できます。銀座の校舎にふさわしい上品さを保つため、セリフ体を選びました。
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </li>
+    <li class="step">
+      <span class="step__marker" aria-hidden="true">4</span>
+      <div class="step__body">
+        <figure class="figure">
+          <img class="img img--cover" src="images-1/work04/web_w04_003.jpg" alt="掲示板に取り付けたラベルの写真" width="751" height="845" loading="lazy" decoding="async" style="--ratio:751 / 845">
+        </figure>
+        <section class="block">
+          <h2 class="block__heading">
+            成果・反応
+          </h2>
+          <p>
+            校舎の通路の壁に設置し、現在も掲示板ラベルとして運用しています。目立ちすぎない黒とA3サイズで、掲示物を引き立てる仕上がりになりました。<br>企画から印刷まで、実働4時間で完了しました。
+          </p>
+        </section>
+      </div>
+    </li>
+    <!-- ▼ ゴール:ここから表紙の散歩ページへ戻れます(リンク先の #back-番号 で、猫がこの作品の場所に立った状態で表示されます) -->
+    <li class="step step--goal">
+      <span class="step__marker step__marker--goal" aria-hidden="true"></span>
+      <div class="step__body">
+        <a class="back-link" href="index.html#back-4">← 散歩にもどる</a>
+      </div>
+    </li>
+  </ol>
+</main>
+<!-- ページの先頭へ戻るボタン(右下に固定) -->
+<a class="page-top" href="#top" aria-label="ページの先頭へ戻る"><span class="page-top__icon" aria-hidden="true"></span><span class="page-top__label">TOP</span></a>
+<script src="js/site-nav.js"></script>
+</body>
+</html>

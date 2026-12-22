@@ -1,0 +1,95 @@
+/* =====================================================================
+   サイト共通のヘッダー(表紙LP・作品ページで同じものを使います)
+   左:サイト名 / 右:「作品一覧」ボタン(ホバー・タップで、WORK01〜07の題名が下に開きます)
+   ===================================================================== */
+:root {
+  --ink: #26343F;        /* 文字色(真っ黒にしない) */
+  --paper: #f5fbf8;      /* ページの下地 */
+  --green: #8fd0a8;      /* アクセントの緑 */
+  --mint: #e6f4ed;       /* うすいミント(ホバーの色など) */
+  --header-h: 78px;      /* ヘッダーの高さ(スマホは下で52pxにします) */
+}
+
+.site-header {
+  position: fixed; z-index: 30; top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  display: flex; align-items: center; justify-content: space-between;   /* 左右に分ける */
+  padding: 0 clamp(20px, 9.2vw, 118px);                                  /* 左右の余白。値を変えると、ヘッダーの両端の位置が動きます */
+  background: rgba(245, 251, 248, .9);
+  backdrop-filter: blur(6px);
+}
+.site-header__name {
+  color: var(--ink); text-decoration: none;
+  font-weight: 700; font-size: 20px; letter-spacing: .04em;
+}
+
+/* ---- 作品一覧(アコーディオン) ---- */
+.works-menu { position: relative; }
+.works-menu__button {
+  font: 400 11px "Noto Sans JP", sans-serif; color: var(--ink);   /* ボタンの文字の大きさ(前は16px)。数字を変えると大きさが変わります */
+  padding: 4px 10px; border: 1px solid rgba(38, 52, 63, .35); border-radius: 999px;
+  background: #fff; cursor: pointer;
+  transition: background-color .2s;
+}
+.works-menu:hover .works-menu__button,
+.works-menu.is-open .works-menu__button { background: var(--mint); border-color: var(--green); }
+
+/* 開く部分。ボタンの右端にそろえて、下に出します */
+.works-menu__panel {
+  position: absolute; right: 0; top: calc(100% + 8px);
+  width: min(480px, calc(100vw - 32px));
+  background: #fff; border: 1px solid var(--green); border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(38, 52, 63, .1);
+  /* 閉じているときは、高さ0にして見えなくします(アコーディオンの動き) */
+  display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+  transition: grid-template-rows .3s ease, opacity .25s, visibility 0s .3s;
+}
+.works-menu:hover .works-menu__panel,
+.works-menu.is-open .works-menu__panel,
+.works-menu:focus-within .works-menu__panel {
+  grid-template-rows: 1fr; opacity: 1; visibility: visible; transition-delay: 0s;
+}
+.works-menu__list { margin: 0; padding: 0; list-style: none; overflow: hidden; min-height: 0; }
+.works-menu__list li:first-child { margin-top: 12px; }
+.works-menu__list li:last-child { margin-bottom: 12px; }
+/* ボタンとパネルの間のすき間でも、ホバーが途切れないようにする見えない橋 */
+.works-menu__panel::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+
+.works-menu__link {
+  display: flex; gap: 12px; align-items: baseline;
+  padding: 10px 26px; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.6;
+}
+.works-menu__link:hover, .works-menu__link:focus-visible { background: var(--mint); }
+.works-menu__no { flex: none; font-size: 12px; font-weight: 500; letter-spacing: .06em; opacity: .55; }
+
+@media (max-width: 699px) {
+  :root { --header-h: 52px; }
+  .site-header { padding: 0 20px; }   /* スマホ:作品ページの左右の余白(20px)と、そろえる */
+  .site-header__name { font-size: 14px; }
+  .works-menu__button { font-size: 10px; padding: 3px 8px; }
+  .works-menu__panel { width: min(300px, calc(100vw - 24px)); border-radius: 10px; }
+  .works-menu__link { padding: 8px 14px; font-size: 12px; gap: 10px; }
+  .works-menu__no { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .works-menu__panel { transition: none; }
+}
+
+/* =====================================================================
+   ページの先頭へ戻るボタン(画面の右下に固定)
+   ===================================================================== */
+.page-top {
+  position: fixed; z-index: 25; right: 32px; bottom: 48px;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: #fff; border: 1.5px solid var(--green);
+  box-shadow: 0 4px 12px rgba(38, 52, 63, .12);
+  color: var(--ink); text-decoration: none;
+  font: 700 10px "Noto Sans JP", sans-serif; letter-spacing: .05em;
+}
+.page-top__icon { width: 8px; height: 8px; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); transform: rotate(45deg); margin-top: 4px; }  /* 上向きの「^」 */
+.page-top:hover { background: var(--mint); }
+@media (max-width: 699px) {
+  .page-top { right: 16px; bottom: 32px; width: 44px; height: 44px; font-size: 8px; }
+  .page-top__icon { width: 7px; height: 7px; }
+}

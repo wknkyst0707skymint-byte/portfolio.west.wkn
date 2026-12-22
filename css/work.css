@@ -1,0 +1,177 @@
+/* =====================================================================
+   作品の詳細ページ(work01.html〜work07.html)の見た目
+   ページの流れ:題名 → ヒーロー画像 → 制作概要 → タイムライン(番号つき手順) → ゴール(散歩にもどる)
+   先に css/site-header.css(ヘッダー・先頭へ戻るボタン)を読み込んでいます。
+   ===================================================================== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  font-size: 14px; line-height: 1.9;                 /* 本文の大きさと行の高さ。行間は、数字を大きくするとゆったりします */
+  -webkit-text-size-adjust: 100%;
+}
+img { display: block; max-width: 100%; height: auto; }
+p { margin: 0; }
+
+/* ページ全体の幅:ヘッダー(「portfolio」〜「作品一覧」)と同じ左右の余白にする。
+   左右の余白(clamp)は css/site-header.css の .site-header と同じ値。ここを変えるときは、両方そろえてください。 */
+.work {
+  /* 本文の幅:読みやすいように、最大920pxで中央に寄せます。
+     数字(920px)を小さくすると、文字も写真もさらにせまくなります。大きくすると広がります。 */
+  margin: 0 max(clamp(20px, 9.2vw, 118px), calc((100% - 920px) / 2));
+  padding: calc(var(--header-h) + 24px) 0 120px;      /* 上:固定ヘッダーの高さ+24px */
+}
+
+/* ---- 題名 ---- */
+.work-header { margin-bottom: 24px; }
+.work-header__no { font-size: 12px; letter-spacing: .12em; opacity: .7; line-height: 1.4; margin-bottom: 6px; }
+.work-header__title { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 700; }   /* 題名の大きさ。スマホでは下で小さくします */
+
+/* ---- ヒーロー画像(ページの最初の大きな画像) ---- */
+.hero { max-width: 840px; margin: 0 auto; }   /* ヒーロー画像:最大幅840pxで、本文の中央に寄せる。840を小さくすると画像が小さくなります */
+.work-intro { display: grid; grid-template-columns: 1fr 440px; gap: 24px; align-items: start; }   /* WORK01:左に題名、右にロゴ */
+
+/* ---- 画像の共通 ---- */
+.figure { margin: 0; }
+.img { width: 100%; aspect-ratio: var(--ratio); object-fit: cover; border-radius: 10px; }   /* --ratio は、各画像の縦横比(HTMLに書いてあります) */
+.img--contain { object-fit: contain; }
+.figure--composite .img { aspect-ratio: auto; border-radius: 0; }
+/* ミントの台(複数の画像を、まとめて見せるときの下地) */
+.figure--panel { background: var(--mint); border-radius: 10px; padding: 24px; }
+.figure--panel .img { background: #fff; border-radius: 4px; }
+.card { margin: 0; background: #fff; border-radius: 4px; padding: 8px; }
+.card .img { border-radius: 0; }
+.card figcaption { font-size: 12px; font-weight: 500; text-align: center; padding-top: 6px; line-height: 1.4; }
+
+/* 横並び・縦並びの汎用の枠(--gap:すき間、--w:横の幅の比率) */
+/* .row の中の画像は、--w の比率で横幅を分け合います(flex: --w 1 0)。--gap で、すき間を変えられます */
+.row { display: flex; gap: var(--gap, 0); align-items: flex-start; }
+.row > * { flex: var(--w, 1) 1 0; min-width: 0; }
+/* .stack は縦に並べる枠。.row の縦版です */
+.stack { display: flex; flex-direction: column; gap: var(--gap, 0); }
+/* .pair は、2枚を同じ幅で並べる枠(スマホでも横並びのまま) */
+.pair { display: flex; gap: 12px; }
+.pair > * { flex: 1 1 0; min-width: 0; }
+.pair--stack { flex-direction: column; }
+/* 画像をマス目に並べる(--cols:列の数) */
+.image-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 0; }
+.image-grid .img { border-radius: 0; }
+
+/* ---- 制作概要 ---- */
+.overview { margin-top: 56px; }                        /* ヒーロー画像と制作概要の間 */
+.block__heading { margin: 0 0 10px; font-size: 16px; line-height: 1.5; font-weight: 700; }   /* 各ブロックの小見出し */
+.overview .block__heading { border-left: 4px solid var(--green); padding-left: 10px; }   /* 制作概要だけ、見出しの左に緑の線 */
+.overview > p { padding: 10px 0 0 108px; }   /* 説明文は、右の列(98px + すき間10px)に左をそろえる */
+.spec { margin: 14px 0 0; }
+.spec__row { display: grid; grid-template-columns: 98px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(38,52,63,.1); }   /* 項目名の幅98px + すき間 + 内容。下に細い線 */
+.spec dt { font-weight: 700; }
+.spec dd { margin: 0; }
+
+/* ---- タイムライン(番号つきの手順を、点線でつなぐ) ---- */
+/* 手順の左の番号の丸(.step__marker)と、そこから伸びる点線(::before)が、タイムラインの見た目の中心です。
+   点線の位置(left)は、丸の半分の幅(丸40px → 19〜20px)に合わせています。丸の大きさを変えたら、この数字も変えてください。 */
+.timeline { list-style: none; margin: 72px 0 0; padding: 0; position: relative; display: grid; gap: 120px; }   /* 手順どうしの間隔:120px */
+.timeline::before {                                    /* 縦の点線。位置は、番号の丸の真ん中(左から20px) */
+  content: ""; position: absolute; left: 19px; top: 20px; bottom: 20px; border-left: 2px dashed var(--green);
+}
+.step { position: relative; display: grid; grid-template-columns: 72px 1fr; }
+.step__marker {
+  width: 40px; height: 40px; border-radius: 50%; background: #fff; border: 1.5px solid var(--ink);
+  display: grid; place-items: center; font-weight: 700; font-size: 17px; line-height: 1;
+}
+.step__marker--goal { background: #fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><g fill='%2326343F'><ellipse cx='12' cy='15.5' rx='5.5' ry='4.5'/><ellipse cx='5.5' cy='10' rx='2.2' ry='2.8'/><ellipse cx='9.5' cy='5.5' rx='2.2' ry='2.8'/><ellipse cx='14.5' cy='5.5' rx='2.2' ry='2.8'/><ellipse cx='18.5' cy='10' rx='2.2' ry='2.8'/></g></svg>") center / 24px 24px no-repeat; }   /* ゴールの肉球マーク */
+.step__body { display: grid; gap: 28px; align-content: start; min-width: 0; }
+.block { display: grid; gap: 10px; align-content: start; }
+.block .block { gap: 10px; }
+
+/* ---- 小見出し+文章(緑の点つき) ---- */
+.point { display: grid; gap: 6px; }
+.points, .block > .point + .point { margin-top: 10px; }
+.point__heading { margin: 0; font-size: 14px; line-height: 1.6; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.point__heading::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex: none; }
+
+/* ---- 文章と画像の横並び(文章が左、画像が右) ---- */
+.text-with-image { display: flex; gap: 56px; align-items: flex-start; margin-top: 8px; }
+.text-with-image__text { flex: 1 1 0; display: grid; gap: 20px; min-width: 0; }
+.text-with-image > .figure { flex: none; width: 340px; }
+.text-with-image--stack { flex-direction: column; gap: 10px; align-items: center; }
+.text-with-image--stack > .figure { width: 340px; }
+.text-with-image--stack .text-with-image__text { width: 100%; text-align: center; }
+
+/* ---- ラフ(WORK04:見出し+コメントが左、画像が右) ---- */
+.rough { display: flex; gap: 56px; align-items: flex-start; }
+.rough__text { width: 280px; flex: none; display: grid; gap: 10px; }
+.rough__image { width: 360px; max-width: 100%; }
+
+/* ---- 表(WORK03:朝・夜・終日の比較) ---- */
+.compare-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; table-layout: fixed; font-size: 14px; line-height: 1.6; }
+.compare-table th[scope="row"] { width: 120px; text-align: left; font-weight: 700; padding-right: 16px; }
+.compare-table td, .compare-table th { padding: 8px 8px 8px 0; vertical-align: top; }
+.compare-table thead th { font-weight: 500; text-align: left; }
+.pill { display: inline-block; padding: 0 14px; border-radius: 999px; background: var(--mint); font-size: 13px; font-weight: 500; line-height: 24px; }
+
+/* ---- before / after(WORK05) ---- */
+.before-after { display: grid; gap: 16px; margin-top: 8px; }
+.before-after__row { display: grid; grid-template-columns: 150px 475fr 315fr; gap: 16px; align-items: start; }   /* 左:ラベル / 真ん中:表 / 右:裏 */
+.before-after__cell { display: flex; justify-content: center; }
+.before-after__cell .img { width: auto; max-width: 100%; }
+.before-after__row--before .before-after__cell--front .img { width: 395px; }
+.before-after__row--after .before-after__cell--front .img { width: 100%; }
+.before-after__row--before .before-after__cell--back .img,
+.before-after__row--after .before-after__cell--back .img { width: 315px; max-width: 100%; }
+.tag { display: inline-flex; gap: 8px; align-items: center; font-size: 11px; line-height: 22px; padding: 0 12px; border-radius: 999px; justify-self: start; }
+.tag span { font-weight: 700; letter-spacing: .04em; }
+.tag--before { background: #eef0f1; }
+.tag--after { background: var(--mint); }
+.before-after__arrow { display: block; width: 36px; height: 24px; margin: 16px 0 16px calc(150px + 16px + (100% - 150px - 32px) * .6); background: var(--green); clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 3px; }   /* ▼ 画像の列の真ん中あたりに置く */
+
+/* ---- ゴール(ページの最後・先頭の「散歩にもどる」ボタン) ---- */
+.back-link {
+  display: inline-block; justify-self: start; padding: 8px 16px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;
+  border: 1px solid rgba(38, 52, 63, .45); border-radius: 999px; background: #fff; line-height: 1.4;
+}
+.back-link:hover { background: var(--mint); }
+.work-end { margin-top: 80px; }
+
+/* 作品ごとの違い */
+.work-page[data-work="07"] .image-grid { gap: 12px; }          /* WORK07の黒板だけ、画像の間をあける */
+.work-page[data-work="07"] .image-grid .img { border-radius: 0; }
+.work-page[data-work="07"] .block { margin-top: 96px; }
+.work-page[data-work="07"] .block:first-of-type { margin-top: 56px; }
+
+/* =====================================================================
+   スマホ(幅700px未満)
+   ===================================================================== */
+@media (max-width: 699px) {
+  body { font-size: 14px; }
+  .work { margin: 0 20px; padding-bottom: 96px; }   /* スマホ:ヘッダーと同じ左右20px */
+  .work-header__title { font-size: 20px; }
+  .work-intro { grid-template-columns: 1fr; }
+  .figure--panel { padding: 8px; }
+  .overview { margin-top: 40px; }
+  .spec__row { grid-template-columns: 82px 1fr; gap: 8px; }
+  .overview > p { padding-left: 90px; }
+  .timeline { margin-top: 48px; gap: 76px; }                  /* スマホは、手順どうしの間隔を76pxにします */
+  .timeline::before { left: 15px; top: 16px; bottom: 16px; }
+  .step { grid-template-columns: 44px 1fr; }
+  .step__marker { width: 32px; height: 32px; font-size: 14px; }
+  .step__marker--goal { background-size: 19px 19px; }
+  .step__body { gap: 20px; }
+  .text-with-image, .rough { flex-direction: column; gap: 16px; }
+  .text-with-image > .figure, .rough__text, .rough__image { width: 100%; }
+  .text-with-image--stack > .figure { width: 100%; max-width: 340px; }
+  .before-after__row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .before-after__row > .tag { grid-column: 1 / -1; }
+  .before-after__row--before .before-after__cell--front .img,
+  .before-after__row--before .before-after__cell--back .img { width: 100%; }
+  .before-after__arrow { margin: 10px auto; width: 28px; height: 18px; }
+  .compare-table { font-size: 12px; }
+  .compare-table th[scope="row"] { width: 4.5em; padding-right: 8px; }
+  .work-page[data-work="07"] .image-grid { gap: 4px; }
+  .work-page[data-work="07"] .block { margin-top: 64px; }
+  .work-end { margin-top: 56px; }
+}
+
+/* ---- ページ上部の「散歩にもどる」(Figmaのclose-bar) ---- */
+.back-link--top { margin-bottom: 20px; }

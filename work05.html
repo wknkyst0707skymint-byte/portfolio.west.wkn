@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- =====================================================================
+  work05.html … 作品の詳細ページ(WORK 05)
+  ページの流れ:題名 → ヒーロー画像 → 制作概要 → 番号つきの手順(タイムライン) → 散歩にもどる
+  見た目は css/work.css(+ ヘッダーは css/site-header.css)で決めています。
+  ■ 画像の style="--ratio:幅 / 高さ; --w:幅" について
+     --ratio … 画像の縦横の比率。画像を読み込む前に場所を確保して、表示がガタつかないようにします。
+     --w     … 横に並べるとき、その画像が使う幅の比率。数字を大きくすると、その画像だけ広くなります。
+  ■ 画像のファイル:images-1 / images-2 / images-3 の中にあります(GitHubの100ファイル制限のため、フォルダを分けています)。
+  ===================================================================== -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORK 05 カヌー選手名刺掲載用 写真のレタッチ、差し替え | portfolio nishihara</title>
+<meta name="description" content="WORK 05:カヌー選手名刺掲載用 写真のレタッチ、差し替え(portfolio nishihara)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/site-header.css">
+<link rel="stylesheet" href="css/work.css">
+</head>
+<body class="work-page" id="top" data-work="05">
+<!-- ▼ サイト共通のヘッダー(左:サイト名 / 右:作品一覧。作品一覧にマウスを乗せる・タップすると、WORK01〜07の題名が開きます) -->
+<header class="site-header">
+  <a class="site-header__name" href="index.html">portfolio nishihara</a>
+  <nav class="works-menu" aria-label="作品一覧">
+    <button class="works-menu__button" type="button" aria-expanded="false" aria-controls="works-menu-panel">作品一覧</button>
+    <div class="works-menu__panel" id="works-menu-panel">
+      <ul class="works-menu__list">
+        <li><a class="works-menu__link" href="work01.html"><span class="works-menu__no">WORK 01</span>江戸川DUCKカヌークラブ ロゴ</a></li>
+        <li><a class="works-menu__link" href="work02.html"><span class="works-menu__no">WORK 02</span>ヒューマンアカデミー 友達紹介カード</a></li>
+        <li><a class="works-menu__link" href="work03.html"><span class="works-menu__no">WORK 03</span>ヒューマンアカデミー銀座校 キャリアコンサルタント養成講座バナー</a></li>
+        <li><a class="works-menu__link" href="work04.html"><span class="works-menu__no">WORK 04</span>ヒューマンアカデミー銀座校 掲示板ラベル</a></li>
+        <li><a class="works-menu__link" href="work05.html"><span class="works-menu__no">WORK 05</span>カヌー選手名刺掲載用 写真のレタッチ、差し替え</a></li>
+        <li><a class="works-menu__link" href="work06.html"><span class="works-menu__no">WORK 06</span>ヒューマンアカデミー銀座校 SNS投稿・運用</a></li>
+        <li><a class="works-menu__link" href="work07.html"><span class="works-menu__no">その他</span>校舎黒板作品、 ヒューマンアカデミー銀座校チラシ</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main class="work">
+  <!-- ▼ ページ上部の戻るボタン(Figmaのclose-barと同じ。作品一覧ではなくマップへ戻ります) -->
+  <a class="back-link back-link--top" href="index.html#back-5">← 散歩にもどる</a>
+  <!-- ▼ 作品の番号と題名 -->
+  <header class="work-header">
+    <p class="work-header__no">
+      WORK 05
+    </p>
+    <h1 class="work-header__title">
+      カヌー選手名刺掲載用<br>写真のレタッチ、差し替え
+    </h1>
+  </header>
+  <!-- ▼ ヒーロー画像(ページの最初に見せる、いちばん大きな画像) -->
+  <div class="hero">
+    <figure class="figure figure--panel" data-name="完成した名刺(表・裏)">
+      <!-- ▼ 画像の横並びの枠(.row)。--gap=画像のすき間、各画像の --w=幅の比率。数字を変えると、画像の大きさの割合が変わります -->
+      <div class="row" style="--gap:16px">
+        <img class="img img--cover" src="images-1/work05/web_w05_001.jpg" alt="完成した名刺(表・裏) 1" width="490" height="296" loading="eager" decoding="async" style="--ratio:490 / 296; --w:490"><img class="img img--cover" src="images-1/work05/web_w05_002.jpg" alt="完成した名刺(表・裏) 2" width="490" height="296" loading="eager" decoding="async" style="--ratio:490 / 296; --w:490">
+      </div>
+    </figure>
+  </div>
+  <!-- ▼ 制作概要(担当範囲・使用ツールなど。<dl>は「項目:内容」のリスト) -->
+  <section class="overview" aria-labelledby="overview-heading">
+    <h2 class="block__heading" id="overview-heading">
+      制作概要
+    </h2>
+    <dl class="spec">
+      <div class="spec__row">
+        <dt>
+          制作区分
+        </dt>
+        <dd>
+          クライアントワーク(個人からの依頼)
+        </dd>
+      </div>
+      <div class="spec__row">
+        <dt>
+          担当範囲
+        </dt>
+        <dd>
+          写真の選定、レタッチ、印刷<br>※ベースの名刺デザインは既存
+        </dd>
+      </div>
+      <div class="spec__row">
+        <dt>
+          制作期間
+        </dt>
+        <dd>
+          3日(実働 約10時間)
+        </dd>
+      </div>
+      <div class="spec__row">
+        <dt>
+          使用ツール
+        </dt>
+        <dd>
+          Photoshop、Illustrator
+        </dd>
+      </div>
+    </dl>
+  </section>
+  <!-- ▼ タイムライン:①②③…の手順が、点線で上から下へつながります。手順どうしの間隔は css/work.css の .timeline の gap で変えられます -->
+  <ol class="timeline">
+    <!-- ▼ 手順1つぶん(左:番号の丸 / 右:内容) -->
+    <li class="step">
+      <span class="step__marker" aria-hidden="true">1</span>
+      <div class="step__body">
+        <section class="block">
+          <h2 class="block__heading">
+            依頼背景・課題
+          </h2>
+          <p>
+            既存名刺の写真の差し替え依頼がありました。デザインは気に入っているため変えないことが前提で、それ以外の希望はありませんでした。<br>元の名刺は表面の写真で顔が見えず、艇の色も現在使っているものと違っていたため、最新の艇で顔が見える写真に差し替える必要がありました。
+          </p>
+        </section>
+        <section class="block">
+          <h2 class="block__heading">
+            ターゲット・ペルソナ
+          </h2>
+          <p>
+            名刺を受け取る他のカヌー選手、スポンサー
+          </p>
+        </section>
+        <figure class="figure figure--panel" data-name="既存名刺(表・裏)">
+          <div class="row" style="--gap:16px">
+            <img class="img img--cover" src="images-1/work05/web_w05_003.jpg" alt="既存名刺(表・裏) 1" width="454" height="274" loading="lazy" decoding="async" style="--ratio:454 / 274; --w:454"><img class="img img--cover" src="images-1/work05/web_w05_004.jpg" alt="既存名刺(表・裏) 2" width="454" height="274" loading="lazy" decoding="async" style="--ratio:454 / 274; --w:454">
+          </div>
+        </figure>
+      </div>
+    </li>
+    <li class="step">
+      <span class="step__marker" aria-hidden="true">2</span>
+      <div class="step__body">
+        <section class="block">
+          <h2 class="block__heading">
+            コンセプト・デザインの工夫
+          </h2>
+          <div class="point">
+            <h3 class="point__heading">
+              表
+            </h3>
+            <p>
+              写真は使用可能なものを依頼主から何枚かもらい、こちらで選定しました。最新の艇であり、顔が見える写真を選びました。カヌーを漕いでいる写真を選ぶことで、より既存名刺のデザインに近づくようにしました。<br>使用したい写真は人物が右端に寄っていたため、生成拡張を行い、名刺の中央に来るようにしました。そして顔の部分が暗かったため、不自然にならない明るさにし、写真の色味をそろえるよう調整しました。
+            </p>
+          </div>
+          <div class="point">
+            <h3 class="point__heading">
+              裏
+            </h3>
+            <p>
+              人物写真の後ろに、ほかの人物の映り込みがあったため削除しました。名刺の主役である選手に視線が集まるようにするためです。
+            </p>
+          </div>
+          <!-- ▼ BEFORE / AFTER の比較。上が差し替え前、下が差し替え後。▼が「ここから変わった」の目印です -->
+          <div class="before-after">
+            <div class="before-after__row before-after__row--before">
+              <p class="tag tag--before">
+                <span>BEFORE</span>差し替え前
+              </p>
+              <div class="before-after__cell before-after__cell--front">
+                <img class="img img--cover" src="images-1/work05/web_w05_005.jpg" alt="BEFORE 表" width="395" height="296" loading="lazy" decoding="async" style="--ratio:395 / 296">
+              </div>
+              <div class="before-after__cell before-after__cell--back">
+                <img class="img img--cover" src="images-1/work05/web_w05_006.jpg" alt="BEFORE 裏" width="315" height="420" loading="lazy" decoding="async" style="--ratio:315 / 420">
+              </div>
+            </div>
+            <p class="before-after__arrow" aria-hidden="true">
+            </p>
+            <div class="before-after__row before-after__row--after">
+              <p class="tag tag--after">
+                <span>AFTER</span>差し替え後
+              </p>
+              <div class="before-after__cell before-after__cell--front">
+                <img class="img img--cover" src="images-1/work05/web_w05_007.jpg" alt="AFTER 表" width="475" height="273" loading="lazy" decoding="async" style="--ratio:475 / 273">
+              </div>
+              <div class="before-after__cell before-after__cell--back">
+                <img class="img img--cover" src="images-1/work05/web_w05_008.jpg" alt="AFTER 裏" width="315" height="440" loading="lazy" decoding="async" style="--ratio:315 / 440">
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </li>
+    <li class="step">
+      <span class="step__marker" aria-hidden="true">3</span>
+      <div class="step__body">
+        <section class="block">
+          <h2 class="block__heading">
+            成果・反応
+          </h2>
+          <p>
+            修正なしで承認されました。<br>印刷依頼もあり、出来上がりの紙質や写真の反映のされかたを説明したうえで選んでもらい、希望の100部を印刷して納品しました。
+          </p>
+        </section>
+      </div>
+    </li>
+    <!-- ▼ ゴール:ここから表紙の散歩ページへ戻れます(リンク先の #back-番号 で、猫がこの作品の場所に立った状態で表示されます) -->
+    <li class="step step--goal">
+      <span class="step__marker step__marker--goal" aria-hidden="true"></span>
+      <div class="step__body">
+        <a class="back-link" href="index.html#back-5">← 散歩にもどる</a>
+      </div>
+    </li>
+  </ol>
+</main>
+<!-- ページの先頭へ戻るボタン(右下に固定) -->
+<a class="page-top" href="#top" aria-label="ページの先頭へ戻る"><span class="page-top__icon" aria-hidden="true"></span><span class="page-top__label">TOP</span></a>
+<script src="js/site-nav.js"></script>
+</body>
+</html>

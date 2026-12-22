@@ -1,0 +1,86 @@
+/* =====================================================================
+   lp.css … トップページ(猫が歩く地図)の見た目
+   中身:地図の大きさ → 猫とポーズ → ホバーでにじむ色 → 場所の丸 → カード → 画面幅ごとの調整
+   色・ヘッダーの高さ(--ink など)は css/site-header.css で決めています。
+   ===================================================================== */
+/* 画面には出さず、読み上げ・検索用にだけ残す文字(見出しなどに使います) */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* JavaScriptが使えないとき用の、作品リンクの一覧 */
+.noscript-list { padding: 24px 20px; }
+.noscript-list ul { margin: 0; padding-left: 1.2em; line-height: 2; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  overflow-x: hidden;   /* 景色が画面の外にはみ出しても、横スクロールを出さない */
+  margin: 0; color: var(--ink); background: var(--paper);
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' seed='3'/><feColorMatrix values='0 0 0 0 0.15  0 0 0 0 0.2  0 0 0 0 0.25  0 0 0 0.05 0'/></filter><rect width='240' height='240' filter='url(%23p)'/></svg>");
+}
+
+/* ---- 地図の入れ物 ---- */
+#world { display: flex; justify-content: center; padding-top: var(--header-h);   /* 固定ヘッダーの下から地図を始める */ }
+#map { position: relative; width: 100%; }   /* 地図の幅:画面いっぱい(PCでは、下で、ヘッダーと同じ左右の余白をとります) */
+#svg { display: block; width: 100%; height: auto; overflow: visible; }   /* 景色が地図の端で切れず、画面の端まで続くようにする */
+
+/* ---- 猫:位置は lp.js が動かします。pointer-events:none は「猫の上でもクリックを通す」指定 ---- */
+#cat { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 5; will-change: transform; pointer-events: none; }
+.cat__rot { position: absolute; left: 0; top: 0; width: 0; height: 0; filter: drop-shadow(0 3px 3px rgba(38,52,63,.2)); }
+.cat__rot .w { position: absolute; left: -22px; top: -70px; display: block; visibility: hidden; }
+.cat__rot .w.on { visibility: visible; }
+#cat.posing .cat__rot { opacity: 0; transition: opacity .35s ease-out; }   /* ポーズが出るとき、歩く猫はすっと消える */
+.pose { position: absolute; z-index: 4; left: 0; top: 0; display: block; transform: translate(-50%, -50%); filter: drop-shadow(0 3px 3px rgba(38,52,63,.2)); animation: popin .5s ease-out; }
+.pose[hidden] { display: none; }
+@keyframes popin { from { opacity: 0; transform: translate(-50%, -46%) scale(.86); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+
+/* ホバーでにじむ水彩 */
+.bleed { opacity: 0; transition: opacity 1.4s ease-out; pointer-events: none; }
+.bleed .b { transform-box: fill-box; transform-origin: center; transform: scale(.12); transition: transform 1.8s cubic-bezier(.18,.7,.2,1); }
+.bleed.on { opacity: 1; transition-duration: .7s; }
+.bleed.on .b { transform: scale(1); }
+.stop-hit { fill: transparent; cursor: pointer; }   /* 丸より広い、見えない反応エリア(r=30)。スマホでもタップしやすくします */
+
+.stop-dot { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
+.stop-num { font: 700 11px "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+
+/* ---- カード ----
+   .card は普段は透明(opacity:0)で、猫が着く・ホバーすると .on がついて表示されます。 */
+#cards { position: absolute; inset: 0; pointer-events: none; }
+.card {
+  position: absolute; width: 46%; padding: 14px 14px 16px; border-radius: 14px;
+  background: rgba(255,255,255,.92); box-shadow: 0 6px 22px rgba(38,52,63,.14);
+  opacity: 0; transform: translateY(12px) scale(.98); transition: opacity .5s, transform .5s; pointer-events: none;
+}
+.card.on { opacity: 1; transform: none; pointer-events: auto; }
+.card__no { font-size: 12px; letter-spacing: .12em; opacity: .7; margin: 0 0 4px; }
+.card__ttl { font-size: 15px; font-weight: 700; line-height: 1.5; margin: 0 0 8px; }
+.card__txt { font-size: 12.5px; line-height: 1.7; margin: 0 0 10px; }
+.card a.card__more, .card__more { display: inline-block; font-size: 13px; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid currentColor; }
+.card__more { background: none; border-top: 0; border-left: 0; border-right: 0; padding: 0 0 1px; font-family: inherit; cursor: pointer; }
+/* カードの上に出る、作品のイメージ画像(縦横の比率は、JSで作品ごとに入れます) */
+.card__thumb { display: block; width: 100%; height: auto; border-radius: 8px; margin: 0 0 10px; background: #e6f4ed; }
+.card--hero { width: 62%; }   /* いちばん上の「ようこそ」のカードだけ、少し広く */
+.card--hero .card__ttl { font-size: 22px; letter-spacing: .08em; }
+
+@media (min-width: 700px) {
+  /* PC:地図の左右の余白を、ヘッダーと同じにする → 「portfolio」の左端〜「作品一覧」の右端と、地図の幅がそろいます */
+  #world { padding-left: clamp(20px, 9.2vw, 118px); padding-right: clamp(20px, 9.2vw, 118px); }
+  /* カードの幅:clamp(いちばん細い幅, 画面の幅に合わせた幅, いちばん太い幅)。
+     画面が広いほど太くなり、上限(3つめの数字)で止まります。数字を大きくすると、カードが太くなります。 */
+  .card { width: clamp(260px, 26vw, 360px); padding: 16px 18px 18px; }
+  .card--hero { width: clamp(300px, 34vw, 460px); }
+  /* 文字の大きさも、画面の幅に合わせて少し変わります(いちばん小さい〜いちばん大きい) */
+  .card__no { font-size: 11px; }
+  .card__ttl { font-size: clamp(15px, 1.15vw, 17px); }
+  .card__txt { font-size: clamp(12.5px, 0.95vw, 14px); }
+  .card--hero .card__ttl { font-size: clamp(18px, 1.5vw, 22px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card, .bleed, .bleed .b { transition: none !important; }
+  .pose { animation: none; }
+  #cat.posing .cat__rot { transition: none; }
+}
+
+/* 枝道(作品へ分かれる道) */
+.branch { fill: none; stroke: #26343F; stroke-opacity: .12; stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }

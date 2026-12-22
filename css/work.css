@@ -14,9 +14,10 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 p { margin: 0; }
 
-/* ページ全体の幅:PCは最大1044px(左右118px空ける)、スマホは左右20pxだけ空ける */
+/* ページ全体の幅:ヘッダー(「portfolio」〜「作品一覧」)と同じ左右の余白にする。
+   左右の余白(clamp)は css/site-header.css の .site-header と同じ値。ここを変えるときは、両方そろえてください。 */
 .work {
-  width: min(1044px, calc(100% - 40px)); margin: 0 auto;
+  margin: 0 clamp(20px, 9.2vw, 118px);
   padding: calc(var(--header-h) + 24px) 0 120px;      /* 上:固定ヘッダーの高さ+24px */
 }
 
@@ -118,7 +119,7 @@ p { margin: 0; }
 
 /* ---- ゴール ---- */
 .back-link {
-  display: inline-block; padding: 8px 16px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;
+  display: inline-block; justify-self: start; padding: 8px 16px; color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500;
   border: 1px solid rgba(38, 52, 63, .45); border-radius: 999px; background: #fff; line-height: 1.4;
 }
 .back-link:hover { background: var(--mint); }
@@ -135,7 +136,7 @@ p { margin: 0; }
    ===================================================================== */
 @media (max-width: 699px) {
   body { font-size: 14px; }
-  .work { width: calc(100% - 40px); padding-bottom: 96px; }
+  .work { margin: 0 20px; padding-bottom: 96px; }   /* スマホ:ヘッダーと同じ左右20px */
   .work-header__title { font-size: 20px; }
   .work-intro { grid-template-columns: 1fr; }
   .figure--panel { padding: 8px; }

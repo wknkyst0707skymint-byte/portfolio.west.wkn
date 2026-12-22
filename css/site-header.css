@@ -64,7 +64,7 @@
 
 @media (max-width: 699px) {
   :root { --header-h: 52px; }
-  .site-header { padding: 0 clamp(16px, 15vw, 58px) 0 clamp(16px, 15vw, 58px); }
+  .site-header { padding: 0 20px; }   /* スマホ:作品ページの左右の余白(20px)と、そろえる */
   .site-header__name { font-size: 14px; }
   .works-menu__button { font-size: 10px; padding: 3px 8px; }
   .works-menu__panel { width: min(300px, calc(100vw - 24px)); border-radius: 10px; }

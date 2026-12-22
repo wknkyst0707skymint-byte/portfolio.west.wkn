@@ -17,7 +17,9 @@ p { margin: 0; }
 /* ページ全体の幅:ヘッダー(「portfolio」〜「作品一覧」)と同じ左右の余白にする。
    左右の余白(clamp)は css/site-header.css の .site-header と同じ値。ここを変えるときは、両方そろえてください。 */
 .work {
-  margin: 0 clamp(20px, 9.2vw, 118px);
+  /* 本文の幅:読みやすいように、最大920pxで中央に寄せます。
+     数字(920px)を小さくすると、文字も写真もさらにせまくなります。大きくすると広がります。 */
+  margin: 0 max(clamp(20px, 9.2vw, 118px), calc((100% - 920px) / 2));
   padding: calc(var(--header-h) + 24px) 0 120px;      /* 上:固定ヘッダーの高さ+24px */
 }
 
@@ -27,8 +29,8 @@ p { margin: 0; }
 .work-header__title { margin: 0; font-size: 24px; line-height: 1.5; font-weight: 700; }   /* 題名の大きさ。スマホでは下で小さくします */
 
 /* ---- ヒーロー画像(ページの最初の大きな画像) ---- */
-.hero { margin-top: 0; }
-.work-intro { display: grid; grid-template-columns: 1fr 545px; gap: 24px; align-items: start; }   /* WORK01:左に題名、右にロゴ */
+.hero { margin-top: 0; max-width: 720px; }   /* ヒーロー画像の最大幅。小さくすると画像も小さくなります */
+.work-intro { display: grid; grid-template-columns: 1fr 400px; gap: 24px; align-items: start; }   /* WORK01:左に題名、右にロゴ */
 
 /* ---- 画像の共通 ---- */
 .figure { margin: 0; }

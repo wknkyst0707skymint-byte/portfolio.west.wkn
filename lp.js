@@ -49,7 +49,7 @@
   /* ---- 2. 立ち寄る場所(本道の上の場所と、枝道の先の作品の場所) ---- */
   /* 各場所のカードの中身。
        no=小さな番号 / ttl=題名 / txt=説明文(<br>は改行)
-       thumb=カードの上に出る画像の縦横の比率(横385:縦○○)。画像は images-1/card-番号.jpg
+       thumb=カードの上に出る画像の縦横の比率(横385:縦○○)。画像は images/card-番号.jpg
        work=作品の番号(押すと work0N.html へ移動します) */
   var STOPS = [
     { at: [150,170], tag: 'START', hero: true, no: 'WELCOME', ttl: '西原 和奏', txt: 'Figma×Claude×私<br>ポートフォリオにお越しくださり、ありがとうございます。<br>猫といっしょに、散歩しながら作品をご覧ください。' },
@@ -60,7 +60,7 @@
     { bend: [275,1710], tag: '04', work: 4, thumb: [385,110], no: 'WORK 04', ttl: '掲示板ラベル', txt: '汽車が走る、掲示板ラベル' },
     { bend: [130,2030], tag: '05', work: 5, thumb: [385,127], no: 'WORK 05', ttl: '名刺掲載用写真のレタッチ、差し替え', txt: 'カヌー選手の名刺に載せる写真の加工。' },
     { bend: [275,2350], tag: '06', work: 6, thumb: [385,160], no: 'WORK 06', ttl: 'SNS運用', txt: '校舎のSNS投稿の企画・制作・運用。' },
-    { bend: [130,2670], tag: '07', work: 7, thumb: [385,162], no: 'WORK 07', ttl: '校舎黒板作品・チラシ', txt: '黒板アートと、セミナー告知のチラシ。' },
+    { bend: [130,2670], tag: '07', work: 7, thumb: [385,162], no: 'その他', ttl: '校舎黒板作品・チラシ', txt: '黒板アートと、セミナー告知のチラシ。' },
     { at: [240,3200], tag: 'MAIL', no: 'CONTACT', ttl: 'お問い合わせ', txt: '<a href="mailto:kaya.nishihara7@gmail.com">kaya.nishihara7@gmail.com</a>' }
   ];
   var branchesG = document.getElementById('branches');
@@ -98,7 +98,7 @@
     el.id = 'stop-' + i;
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     el.innerHTML =
-      (st.thumb ? '<img class="card__thumb" src="images-1/card-' + pad(st.work) + '.jpg" alt="" width="' + st.thumb[0] + '" height="' + st.thumb[1] + '" decoding="async">' : '') +   // 画像の縦横を先に伝えて、読み込み中もカードの高さが変わらないようにする
+      (st.thumb ? '<img class="card__thumb" src="images/card-' + pad(st.work) + '.jpg" alt="" width="' + st.thumb[0] + '" height="' + st.thumb[1] + '" decoding="async">' : '') +   // 画像の縦横を先に伝えて、読み込み中もカードの高さが変わらないようにする
       '<p class="card__no">' + st.no + '</p><h2 class="card__ttl">' + st.ttl + '</h2><p class="card__txt">' + st.txt + '</p>' +
       (st.work ? '<a class="card__more" href="work' + pad(st.work) + '.html">くわしく見る →</a>' : '');
     cardsBox.appendChild(el); st.el = el;

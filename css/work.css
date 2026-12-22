@@ -8,7 +8,7 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0; color: var(--ink); background: var(--paper);
   font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
-  font-size: 15px; line-height: 1.9;                 /* 本文の大きさと行の高さ。行間は、数字を大きくするとゆったりします */
+  font-size: 14px; line-height: 1.9;                 /* 本文の大きさと行の高さ。行間は、数字を大きくするとゆったりします */
   -webkit-text-size-adjust: 100%;
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -26,11 +26,11 @@ p { margin: 0; }
 /* ---- 題名 ---- */
 .work-header { margin-bottom: 24px; }
 .work-header__no { font-size: 12px; letter-spacing: .12em; opacity: .7; line-height: 1.4; margin-bottom: 6px; }
-.work-header__title { margin: 0; font-size: 24px; line-height: 1.5; font-weight: 700; }   /* 題名の大きさ。スマホでは下で小さくします */
+.work-header__title { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 700; }   /* 題名の大きさ。スマホでは下で小さくします */
 
 /* ---- ヒーロー画像(ページの最初の大きな画像) ---- */
 .hero { margin-top: 0; max-width: 720px; }   /* ヒーロー画像の最大幅。小さくすると画像も小さくなります */
-.work-intro { display: grid; grid-template-columns: 1fr 400px; gap: 24px; align-items: start; }   /* WORK01:左に題名、右にロゴ */
+.work-intro { display: grid; grid-template-columns: 1fr 440px; gap: 24px; align-items: start; }   /* WORK01:左に題名、右にロゴ */
 
 /* ---- 画像の共通 ---- */
 .figure { margin: 0; }
@@ -163,4 +163,19 @@ p { margin: 0; }
   .work-page[data-work="07"] .image-grid { gap: 4px; }
   .work-page[data-work="07"] .block { margin-top: 64px; }
   .work-end { margin-top: 56px; }
+}
+
+/* ====== 2026-12 調整 ====== */
+/* ページ上部の「散歩にもどる」(Figmaのclose-bar) */
+.back-link--top { margin-bottom: 20px; }
+/* ヒーロー画像:本文の幅の中で、中央に寄せる。幅を変えるときは840pxの数字を変えてください */
+.hero { max-width: 840px; margin-left: auto; margin-right: auto; }
+/* 制作概要:Figmaと同じく、見出しの左に緑の線、各行の下に細い線、説明文は右の列にそろえる */
+.overview .block__heading { border-left: 4px solid var(--green); padding-left: 10px; line-height: 1.5; }
+.spec { gap: 0; margin-top: 14px; }
+.spec__row { grid-template-columns: 98px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid rgba(38,52,63,.1); }
+.overview > p { padding: 10px 0 0 108px; }      /* 説明文は、右の列(項目名の幅98px+すき間10px)に左をそろえます */
+@media (max-width: 699px) {
+  .spec__row { grid-template-columns: 82px 1fr; gap: 8px; }
+  .overview > p { padding-left: 90px; }
 }

@@ -173,5 +173,28 @@ p { margin: 0; }
   .work-end { margin-top: 56px; }
 }
 
-/* ---- ページ上部の「散歩にもどる」(Figmaのclose-bar) ---- */
-.back-link--top { margin-bottom: 20px; }
+
+/* =====================================================================
+   画像の拡大表示(js/lightbox.js)
+   スマホで画像をタップすると、画面いっぱいに出ます。
+   ===================================================================== */
+@media (max-width: 699px) {
+  .work img { cursor: zoom-in; }                    /* タップできることを示す */
+}
+html.lightbox-open { overflow: hidden; }            /* 拡大中は、うしろのページを動かさない */
+.lightbox {
+  width: 100%; height: 100%; max-width: none; max-height: none;   /* 画面いっぱい */
+  margin: 0; padding: 0; border: 0;
+  background: rgba(38, 52, 63, .94);                 /* うしろを、うす暗くする色。数字(.94)を小さくすると、うしろが透けます */
+  align-items: center; justify-content: center;
+}
+.lightbox[open] { display: flex; }
+.lightbox__img {
+  max-width: 100%; max-height: 100%; object-fit: contain;
+  touch-action: pinch-zoom;                          /* 2本指で、さらに拡大できる */
+}
+.lightbox__close {
+  position: fixed; top: 12px; right: 12px; width: 44px; height: 44px;   /* 指で押しやすい大きさ(44px) */
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--ink);
+  font-size: 26px; line-height: 1; cursor: pointer;
+}

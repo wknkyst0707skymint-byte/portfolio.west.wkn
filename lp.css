@@ -2,6 +2,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
+  overflow-x: hidden;   /* 景色が画面の外にはみ出しても、横スクロールを出さない */
   margin: 0; color: var(--ink); background: var(--paper);
   font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
   -webkit-text-size-adjust: 100%;
@@ -9,8 +10,8 @@ body {
 }
 
 #world { display: flex; justify-content: center; padding-top: var(--header-h);   /* 固定ヘッダーの下から地図を始める */ }
-#map { position: relative; width: 100%; max-width: 520px; }
-#svg { display: block; width: 100%; height: auto; }
+#map { position: relative; width: 100%; }   /* 地図の幅:画面いっぱい(PCでは、下で、ヘッダーと同じ左右の余白をとります) */
+#svg { display: block; width: 100%; height: auto; overflow: visible; }   /* 景色が地図の端で切れず、画面の端まで続くようにする */
 
 #cat { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 5; will-change: transform; pointer-events: none; }
 .cat__rot { position: absolute; left: 0; top: 0; width: 0; height: 0; filter: drop-shadow(0 3px 3px rgba(38,52,63,.2)); }
@@ -48,7 +49,14 @@ body {
 .card--hero { width: 62%; }
 .card--hero .card__ttl { font-size: 22px; letter-spacing: .08em; }
 
-@media (min-width: 700px) { .card { width: 44%; } .card__ttl { font-size: 17px; } .card__txt { font-size: 14px; } }
+@media (min-width: 700px) {
+  /* PC:地図の左右の余白を、ヘッダーと同じにする → 「portfolio」の左端〜「作品一覧」の右端と、地図の幅がそろいます */
+  #world { padding-left: clamp(20px, 9.2vw, 118px); padding-right: clamp(20px, 9.2vw, 118px); }
+  /* カードの幅は、地図が広がっても大きくなりすぎないよう、上限(px)を決めておく */
+  .card { width: min(44%, 229px); }
+  .card--hero { width: min(62%, 322px); }
+  .card__ttl { font-size: 17px; } .card__txt { font-size: 14px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .card, .bleed, .bleed .b { transition: none !important; }

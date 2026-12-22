@@ -7,6 +7,16 @@
   var cardsBox = document.getElementById('cards');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---- 0. 地図の大きさ ----
+     地図は、画面の幅いっぱい(ヘッダーの左端〜右端と同じ幅)まで広がります。
+     ただし、道や猫の大きさは、幅520px相当で止めます(MAP_MAX を大きくすると、PCで道や文字が大きくなり、縦にも長くなります)。
+     幅が広いときは、道の左右に、景色だけを足して広げます(viewBoxの左右を広げる)。 */
+  var MAP_MAX = 520;
+  var svgEl = document.getElementById('svg');
+  function scale() { return Math.min(map.clientWidth, MAP_MAX) / 400; }          // 地図の1目盛りが、画面の何pxか
+  function offX() { return (map.clientWidth / scale() - 400) / 2; }              // 左右に足した、景色だけの幅(目盛り)
+  function applyViewBox() { var o = offX(); svgEl.setAttribute('viewBox', (-o).toFixed(2) + ' 0 ' + (400 + o * 2).toFixed(2) + ' 3600'); }
+
   /* ---- 1. 道:本道(上から下まで)と、作品ごとの枝道 ---- */
   var P = [[200,60],[150,170],[215,300],[270,430],[200,590],[130,750],[205,910],[280,1070],[200,1230],
            [125,1390],[200,1550],[275,1710],[200,1870],[130,2030],[205,2190],[275,2350],[200,2510],
@@ -39,7 +49,7 @@
   /* ---- 2. 立ち寄る場所(本道の上の場所と、枝道の先の作品の場所) ---- */
   /* 各場所のカードの中身。
        no=小さな番号 / ttl=題名 / txt=説明文(<br>は改行)
-       thumb=カードの上に出る画像の縦横の比率(横385:縦○○)。画像は images/card-番号.jpg
+       thumb=カードの上に出る画像の縦横の比率(横385:縦○○)。画像は images-1/card-番号.jpg
        work=作品の番号(押すと work0N.html へ移動します) */
   var STOPS = [
     { at: [150,170], tag: 'START', hero: true, no: 'WELCOME', ttl: '西原 和奏', txt: 'Figma×Claude×私<br>ポートフォリオにお越しくださり、ありがとうございます。<br>猫といっしょに、散歩しながら作品をご覧ください。' },
@@ -88,16 +98,17 @@
     el.id = 'stop-' + i;
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     el.innerHTML =
-      (st.thumb ? '<img class="card__thumb" src="images/card-' + pad(st.work) + '.jpg" alt="" width="' + st.thumb[0] + '" height="' + st.thumb[1] + '" decoding="async">' : '') +   // 画像の縦横を先に伝えて、読み込み中もカードの高さが変わらないようにする
+      (st.thumb ? '<img class="card__thumb" src="images-1/card-' + pad(st.work) + '.jpg" alt="" width="' + st.thumb[0] + '" height="' + st.thumb[1] + '" decoding="async">' : '') +   // 画像の縦横を先に伝えて、読み込み中もカードの高さが変わらないようにする
       '<p class="card__no">' + st.no + '</p><h2 class="card__ttl">' + st.ttl + '</h2><p class="card__txt">' + st.txt + '</p>' +
       (st.work ? '<a class="card__more" href="work' + pad(st.work) + '.html">くわしく見る →</a>' : '');
     cardsBox.appendChild(el); st.el = el;
   });
 
   function layoutCards() {
-    var k = map.clientWidth / 400, W = map.clientWidth;
+    applyViewBox();
+    var k = scale(), W = map.clientWidth, ox = offX();
     STOPS.forEach(function (st) {
-      var w = st.el.offsetWidth, h = st.el.offsetHeight, cx = st.at[0] * k, cy = st.at[1] * k, left, top;
+      var w = st.el.offsetWidth, h = st.el.offsetHeight, cx = (st.at[0] + ox) * k, cy = st.at[1] * k, left, top;
       if (st.work) {                                       // 作品:枝道の先の場所の、すぐ下に出す
         left = Math.max(8, Math.min(W - w - 8, cx - w / 2)); top = cy + 30 * k;
       } else if (st.hero) { left = (W - w) / 2; top = 330 * k - h / 2; }
@@ -130,9 +141,9 @@
   var scenery = document.getElementById('scenery'); var inner = document.createElementNS(NS, 'g'); inner.setAttribute('filter', 'url(#wc)'); scenery.appendChild(inner);
   var GREENS = ['#9ccf9a', '#7fbf93', '#b5d98f', '#8ccf8f'], BLUES = ['#8fd3e8', '#7cc0e0', '#a8dcee'], YELLOWS = ['#f2d98a', '#efe3a0', '#f5cf7a'], PINKS = ['#f2b8c0', '#f5c9a8', '#f0a9b8'];
   var placed = 0, tries = 0;
-  while (placed < 64 && tries < 1600) {
+  while (placed < 230 && tries < 6000) {   // 景色の数。左右に広げた分、多めに置きます
     tries++;
-    var x = 10 + rand() * 380, y = 60 + rand() * 3480, r = rand();
+    var x = -500 + rand() * 1400, y = 60 + rand() * 3480, r = rand();
     var need = r < 0.18 ? 70 : 54;
     if (distToRoute(x, y) < need) continue;
     var zone = y < 1100 ? 0 : y < 2300 ? 1 : 2;
@@ -205,7 +216,7 @@
     for (var i = 1; i < T.legs.length; i++) r += Math.abs(T.legs[i].b - T.legs[i].a);
     return r;
   }
-  function inView(p) { var k = map.clientWidth / 400, sy = map.getBoundingClientRect().top + p.y * k; return sy > -60 && sy < window.innerHeight + 60; }
+  function inView(p) { var k = scale(), sy = map.getBoundingClientRect().top + p.y * k; return sy > -60 && sy < window.innerHeight + 60; }
   function skipOffscreen() {           // 猫が画面の外にいるときは、画面に入る手前の位置から歩き直す
     if (inView(pointAt(S.pid, S.s))) return;
     var T = { pid: S.pid, s: S.s, legs: S.legs.map(function (L) { return { pid: L.pid, a: L.a, b: L.b }; }), dir: S.dir };
@@ -222,7 +233,7 @@
   var curPose = null, posing = false, lastPose = -1, bag = [], walkIdx = 1, SEQ = [1, 0, 2, 0];
   function placePose() {               // ポーズは、場所の少し上に置く(カードは、場所の下)。画面の外へはみ出さないようにする
     if (!posedFor || !curPose) return;
-    var k = map.clientWidth / 400, W = map.clientWidth, st = posedFor, x = st.at[0] * k, y = st.at[1] * k;
+    var k = scale(), W = map.clientWidth, st = posedFor, x = (st.at[0] + offX()) * k, y = st.at[1] * k;
     if (st.work) { x = Math.max(curPose.w / 2 + 6, Math.min(W - curPose.w / 2 - 6, x)); y = y - curPose.h / 2 + 16; }
     else { var side = st.hero ? 0 : (st.at[0] < 200 ? -1 : 1); x += side * (curPose.w / 2 - 4); }
     poseImg.style.left = x.toFixed(1) + 'px'; poseImg.style.top = y.toFixed(1) + 'px';
@@ -286,14 +297,14 @@
       if (reduce) { S.legs.forEach(function (L) { S.pid = L.pid; S.s = L.b; }); S.legs = []; }
       else { skipOffscreen(); adv(S, SPEED * dt); }
     }
-    var k = map.clientWidth / 400, p = pointAt(S.pid, S.s);
+    var k = scale(), p = pointAt(S.pid, S.s);
     var da = 0;
     if (wasMoving) {                                             // 進む向きに、猫の頭を向ける
       var p0 = pointAt(S.pid, S.s - S.dir * 4), p1 = pointAt(S.pid, S.s + S.dir * 4);
       var target = Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI + 90;
       da = ((target - ang + 540) % 360) - 180; ang += da * (reduce ? 1 : 1 - Math.exp(-dt / 0.14));
     }
-    cat.style.transform = 'translate(' + (p.x * k).toFixed(1) + 'px,' + (p.y * k).toFixed(1) + 'px)';
+    cat.style.transform = 'translate(' + ((p.x + offX()) * k).toFixed(1) + 'px,' + (p.y * k).toFixed(1) + 'px)';
     catRot.style.transform = 'rotate(' + ang.toFixed(1) + 'deg)';
     var moving = S.legs.length > 0;
     if (tgtStop && posedFor !== tgtStop && remain(S) <= ZONE) startPose(tgtStop);   // 場所の領域に入った瞬間に、ポーズ
@@ -310,7 +321,7 @@
   function restore() {
     var m = location.hash.match(/^#back-(\d+)$/);
     if (!m || !STOPS[+m[1] + 1] || !STOPS[+m[1] + 1].work) return;
-    var st = STOPS[+m[1] + 1], k = map.clientWidth / 400;
+    var st = STOPS[+m[1] + 1], k = scale();
     S = { pid: st.pid, s: st.s, legs: [], dir: 1 }; tgtStop = st; startPose(st);
     var top = map.getBoundingClientRect().top + window.scrollY;
     window.scrollTo(0, Math.max(0, top + st.at[1] * k - window.innerHeight * 0.5));

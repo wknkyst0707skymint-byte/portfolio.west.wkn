@@ -26,8 +26,8 @@
 /* ---- 作品一覧(アコーディオン) ---- */
 .works-menu { position: relative; }
 .works-menu__button {
-  font: 400 16px "Noto Sans JP", sans-serif; color: var(--ink);
-  padding: 8px 16px; border: 1px solid rgba(38, 52, 63, .35); border-radius: 999px;
+  font: 400 11px "Noto Sans JP", sans-serif; color: var(--ink);   /* ボタンの文字の大きさ(前は16px)。数字を変えると大きさが変わります */
+  padding: 4px 10px; border: 1px solid rgba(38, 52, 63, .35); border-radius: 999px;
   background: #fff; cursor: pointer;
   transition: background-color .2s;
 }
@@ -66,7 +66,7 @@
   :root { --header-h: 52px; }
   .site-header { padding: 0 clamp(16px, 15vw, 58px) 0 clamp(16px, 15vw, 58px); }
   .site-header__name { font-size: 14px; }
-  .works-menu__button { font-size: 12px; padding: 6px 8px; }
+  .works-menu__button { font-size: 10px; padding: 3px 8px; }
   .works-menu__panel { width: min(300px, calc(100vw - 24px)); border-radius: 10px; }
   .works-menu__link { padding: 8px 14px; font-size: 12px; gap: 10px; }
   .works-menu__no { font-size: 10px; }

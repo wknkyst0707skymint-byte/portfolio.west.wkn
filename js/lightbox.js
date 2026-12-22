@@ -2,6 +2,7 @@
    lightbox.js … スマホで、作品ページの画像をタップすると、画面いっぱいに拡大して見せる
    ・拡大するのは、スマホの幅(700px未満)のときだけです。PCでは何も起きません。
      PCでも拡大したいときは、下の「isPhone()」の中身を「return true;」にします。
+   ・拡大したくない場所には、タグに data-lightbox="off" を書きます(ページ全体なら <main>、1か所なら、その枠に)。
    ・閉じるとき:画面のどこかをタップ / 右上の×ボタン / Escキー
    ・表示には <dialog>(ダイアログ用のタグ)を使っています。開いている間は、うしろのページは動きません。
    ===================================================================== */
@@ -33,7 +34,9 @@
   // 画像をタップ → 拡大(.work の中の画像すべて。1か所で、まとめて受け取っています)
   work.addEventListener('click', function (e) {
     var img = e.target.closest('img');
-    if (img && isPhone()) open(img);
+    if (!img || !isPhone()) return;
+    if (img.closest('[data-lightbox="off"]')) return;   // data-lightbox="off" がついた場所の画像は、拡大しない
+    open(img);
   });
   // 拡大中は、どこをタップしても閉じる
   dialog.addEventListener('click', close);

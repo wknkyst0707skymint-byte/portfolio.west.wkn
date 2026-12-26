@@ -27,9 +27,9 @@
 <!-- 文字のデザイン(Noto Sans JP)を、Googleのサーバーから読み込みます -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site-header.css">
+<link rel="stylesheet" href="css/site-header.css?v=2">
 <!-- ?v=20 は、ブラウザに古いファイルを使わせないための番号。CSSやJSを直したら、数字を大きくします -->
-<link rel="stylesheet" href="lp.css?v=20">
+<link rel="stylesheet" href="lp.css?v=32">
 </head>
 <body id="top">
 <!-- ▼ サイト共通のヘッダー(作品ページと同じもの)。左:サイト名 / 右:作品一覧(マウスを乗せる・タップすると、WORK01〜07の題名が開きます) -->
@@ -70,6 +70,8 @@
   </noscript>
   <!-- 地図の入れ物。#map の中に、道(svg)・カード・猫が重なって入ります -->
   <div id="map">
+    <!-- ページ上部のあいさつ文(使い方のひとこと)。PCは「マウスを合わせて」、スマホは「タップして」の文言に切りかわります。見た目は lp.css の .map__intro -->
+    <p class="map__intro">こんにちは。<span class="map__intro-pc">マウスを〇へ合わせて</span><span class="map__intro-sp">〇をタップして</span>みてください。猫があなたについていきます。</p>
     <svg id="svg" viewBox="0 0 400 3600" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
       <defs>
         <!-- 水彩のにじみ:ふちをゆらし、ふちだけ少し濃くする -->
@@ -97,7 +99,7 @@
         </filter>
       </defs>
       <!-- 以下の空の <g> は、lp.js が中身を入れる場所(上から順に重なります) -->
-      <g id="scenery"></g>      <!-- 水彩の景色(緑・水色・黄・ピンクのにじみ) -->
+      <g id="scenery"><g id="scenery-inner" filter="url(#wc)"></g></g>      <!-- 水彩の景色(緑・水色・黄・ピンクのにじみ)。中身は lp.js が入れます -->
       <!-- 本道(点線)。道すじの点は lp.js の P で決めています -->
       <path id="route-guide" fill="none" stroke="#26343F" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
       <g id="branches"></g>     <!-- 作品へ分かれる枝道 -->
@@ -122,10 +124,15 @@
   </div>
 </main>
 
+<!-- ▼ ページ最下部のコピーライト。<small> は「著作権表示などの小さな注記」を表すタグ。© は著作権マーク(&copy;)。年は公開した年に合わせます -->
+<footer class="site-footer">
+  <small class="site-footer__copy">&copy; 2026 西原 和奏 All rights reserved.</small>
+</footer>
+
 <!-- ▼ ページの先頭へ戻るボタン(画面の右下に固定) -->
 <a class="page-top" href="#top" aria-label="ページの先頭へ戻る"><span class="page-top__icon" aria-hidden="true"></span><span class="page-top__label">TOP</span></a>
 
 <script src="js/site-nav.js"></script>   <!-- 作品一覧メニューの開閉 -->
-<script src="lp.js?v=20"></script>          <!-- 散歩する猫と、カードの動き -->
+<script src="lp.js?v=28"></script>          <!-- 散歩する猫と、カードの動き -->
 </body>
 </html>

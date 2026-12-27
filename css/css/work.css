@@ -146,7 +146,7 @@ p { margin: 0; }
 @media (max-width: 699px) {
   body { font-size: 14px; }
   .work { margin: 0 20px; padding-bottom: 96px; }   /* スマホ:ヘッダーと同じ左右20px */
-  .work-header__title { font-size: 23px; }   /* スマホの題名:23px(Figma。これまで20px) */
+  .work-header__title { font-size: 23px; line-height: 36px; }   /* スマホの題名:23px(Figma。これまで20px) */
   .work-intro { grid-template-columns: 1fr; }
   .figure--panel { padding: 8px; }
   .overview { margin-top: 40px; }
@@ -212,8 +212,9 @@ html.lightbox-open { overflow: hidden; }            /* 拡大中は、うしろ�
   body { font-size: 18px; line-height: 1.6; }                                    /* 本文・制作概要の項目:18px(これまで14px) */
   .work-header__no { font-size: 24px; }                                          /* 題名の上の「WORK 01」:24px(NATS) */
   .work-header__title { font-size: 36px; line-height: 50px; }                     /* 題名:36px。行の高さ(行間)は50px(Figma WORK 05に合わせた。小さくすると行がつまります) */
-  .work-header + .hero { margin-top: -10px; }                                    /* 題名とヒーロー画像の間:24px → 14px(24pxから10px引いている。Figma WORK 05) */
-  .hero + .overview { margin-top: 38px; }                                        /* ヒーロー画像と制作概要の間:56px → 38px(Figma WORK 05) */
+  /* WORK 05 だけ、Figmaでヒーロー画像の上下の余白を詰めているので、05だけに適用(他の作品ページは、これまで通り24px / 56px) */
+  .work-page[data-work="05"] .work-header + .hero { margin-top: -10px; }       /* 題名とヒーロー画像の間:24px → 14px */
+  .work-page[data-work="05"] .hero + .overview { margin-top: 38px; }           /* ヒーロー画像と制作概要の間:56px → 38px */
   .block__heading { font-size: 20px; line-height: 1.2; }                          /* 小見出し(制作概要・依頼背景など):20px(これまで16px) */
   .step__marker { font-size: 19px; }                                             /* 番号の丸の数字:19px(これまで17px) */
   .point__heading { font-size: 17px; }                                           /* 緑の点つきの小見出し:17px(これまで14px) */

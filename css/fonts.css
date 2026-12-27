@@ -1,0 +1,15 @@
+/* =====================================================================
+   サイト内に置いたフォント(Googleからではなく、このサイトのfontsフォルダから読み込みます)
+   ・NATS:〇の番号、カードの見出し(WORK 01 など)、TOPボタン
+   ・Nerko One:サイト名(portfolio nishihara)
+   どちらも、自由に使えるライセンス(SIL Open Font License)のフォントです。
+   font-display: swap … フォントの読み込み中は、いったん代わりの文字で表示します。
+   ===================================================================== */
+@font-face {
+  font-family: "NATS"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/NATS-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Nerko One"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("../fonts/NerkoOne-Regular.woff2") format("woff2");
+}

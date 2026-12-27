@@ -25,7 +25,7 @@ p { margin: 0; }
 
 /* ---- 題名 ---- */
 .work-header { margin-bottom: 24px; }
-.work-header__no { font-size: 12px; letter-spacing: .12em; opacity: .7; line-height: 1.4; margin-bottom: 6px; }
+.work-header__no { font-family: "NATS", "Noto Sans JP", sans-serif; font-size: 12px; letter-spacing: .12em; opacity: .7; line-height: 1.4; margin-bottom: 6px; }
 .work-header__title { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 700; }   /* 題名の大きさ。スマホでは下で小さくします */
 
 /* ---- ヒーロー画像(ページの最初の大きな画像) ---- */
@@ -146,7 +146,7 @@ p { margin: 0; }
 @media (max-width: 699px) {
   body { font-size: 14px; }
   .work { margin: 0 20px; padding-bottom: 96px; }   /* スマホ:ヘッダーと同じ左右20px */
-  .work-header__title { font-size: 20px; }
+  .work-header__title { font-size: 23px; }   /* スマホの題名:23px(Figma。これまで20px) */
   .work-intro { grid-template-columns: 1fr; }
   .figure--panel { padding: 8px; }
   .overview { margin-top: 40px; }
@@ -161,7 +161,8 @@ p { margin: 0; }
   .text-with-image, .rough { flex-direction: column; gap: 16px; }
   .text-with-image > .figure, .rough__text, .rough__image { width: 100%; }
   .text-with-image--stack > .figure { width: 100%; max-width: 340px; }
-  .before-after__row { grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* スマホ:表と裏を、縦に並べる(横に2枚並べると、横長の表の画像が小さくなりすぎるため)。2列に戻すときは、1fr を「1fr 1fr」にします */
+  .before-after__row { grid-template-columns: 1fr; gap: 10px; }
   .before-after__row > .tag { grid-column: 1 / -1; }
   .before-after__row--before .before-after__cell--front .img,
   .before-after__row--before .before-after__cell--back .img { width: 100%; }
@@ -173,3 +174,59 @@ p { margin: 0; }
   .work-end { margin-top: 56px; }
 }
 
+
+/* =====================================================================
+   画像の拡大表示(js/lightbox.js)
+   スマホで画像をタップすると、画面いっぱいに出ます。
+   ===================================================================== */
+@media (max-width: 699px) {
+  .work img { cursor: zoom-in; }                    /* タップできることを示す */
+  .work [data-lightbox="off"] img, .work[data-lightbox="off"] img { cursor: default; }   /* 拡大しない画像は、ふつうのカーソル */
+}
+html.lightbox-open { overflow: hidden; }            /* 拡大中は、うしろのページを動かさない */
+.lightbox {
+  width: 100%; height: 100%; max-width: none; max-height: none;   /* 画面いっぱい */
+  margin: 0; padding: 0; border: 0;
+  background: rgba(38, 52, 63, .94);                 /* うしろを、うす暗くする色。数字(.94)を小さくすると、うしろが透けます */
+  align-items: center; justify-content: center;
+}
+.lightbox[open] { display: flex; }
+.lightbox__img {
+  /* どの画像も、画面の横幅いっぱい(100%)にそろえます。WORK01のTシャツ(web_w01_012)をタップしたときの大きさが基準です。
+     縦に長くて画面に入らない画像だけ、縦が収まる大きさまで、小さくなります(max-height) */
+  width: 100%; height: auto; max-height: 100%; object-fit: contain;
+  touch-action: pinch-zoom;                          /* 2本指で、さらに拡大できる */
+}
+.lightbox__close {
+  position: fixed; top: 12px; right: 12px; width: 44px; height: 44px;   /* 指で押しやすい大きさ(44px) */
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--ink);
+  font-size: 26px; line-height: 1; cursor: pointer;
+}
+
+/* =====================================================================
+   PC(700px以上)の文字の大きさ(Figma:WORK 01 のPC版に合わせた、全作品ページ共通の設定)
+   スマホは、上にある今までの大きさのままです。数字を変えると、その部分の文字の大きさが変わります。
+   行の高さ(line-height)は、Figmaの行の高さに近い比率にしてあります。
+   ===================================================================== */
+@media (min-width: 700px) {
+  body { font-size: 18px; line-height: 1.6; }                                    /* 本文・制作概要の項目:18px(これまで14px) */
+  .work-header__no { font-size: 24px; }                                          /* 題名の上の「WORK 01」:24px(NATS) */
+  .work-header__title { font-size: 36px; line-height: 50px; }                     /* 題名:36px。行の高さ(行間)は50px(Figma WORK 05に合わせた。小さくすると行がつまります) */
+  .work-header + .hero { margin-top: -10px; }                                    /* 題名とヒーロー画像の間:24px → 14px(24pxから10px引いている。Figma WORK 05) */
+  .hero + .overview { margin-top: 38px; }                                        /* ヒーロー画像と制作概要の間:56px → 38px(Figma WORK 05) */
+  .block__heading { font-size: 20px; line-height: 1.2; }                          /* 小見出し(制作概要・依頼背景など):20px(これまで16px) */
+  .step__marker { font-size: 19px; }                                             /* 番号の丸の数字:19px(これまで17px) */
+  .point__heading { font-size: 17px; }                                           /* 緑の点つきの小見出し:17px(これまで14px) */
+  .compare-table { font-size: 18px; }                                            /* 比較の表:18px(これまで14px) */
+  .pill { font-size: 16px; }                                                     /* 「朝」「夜」などの丸いラベル:16px(これまで13px) */
+  .back-link { font-size: 16px; }                                                /* 「← 散歩にもどる」ボタン:16px(これまで14px) */
+}
+
+/* =====================================================================
+   スマホ:ヒーロー画像の台(薄い緑)の余白(Figma WORK 05 のスマホ版に合わせた)
+   台の内側の余白=12px、2枚の画像のすき間=8px。数字を変えると、その分だけ余白・すき間が変わります。
+   ===================================================================== */
+@media (max-width: 699px) {
+  .hero .figure--panel { padding: 12px; }         /* 台の内側の余白(これまで8px) */
+  .hero .figure--panel .row { gap: 8px; }         /* 2枚の画像のすき間(これまで16px) */
+}

@@ -62,7 +62,7 @@
   padding: 10px 26px; color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.6;
 }
 .works-menu__link:hover, .works-menu__link:focus-visible { background: var(--mint); }
-.works-menu__no { flex: none; font-size: 12px; font-weight: 500; letter-spacing: .06em; opacity: .55; }
+.works-menu__no { flex: none; font-family: "NATS", "Noto Sans JP", sans-serif; font-size: 12px; font-weight: 400; letter-spacing: .06em; opacity: .55; }
 
 @media (max-width: 699px) {
   :root { --header-h: 52px; }

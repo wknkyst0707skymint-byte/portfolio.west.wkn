@@ -234,6 +234,7 @@
     STOPS.forEach(function (st) {
       var cx0 = st.at[0] * k;
       st.el.style.width = '';                                  // いったんCSSの幅に戻す
+      st.center = false;                                       // PCで「画面の縦の中央に出す」カードか(下で決めます)
       if (st.work && pc) {                                     // PCの作品カード:猫のポーズ(丸の横に出る)にかぶらないよう、画面が狭いときは幅をせまくする
         var onL0 = cx0 < rx0 + Rw / 2, allowed = onL0 ? rx0 + Rw - (cx0 + POSE_ROOM) : (cx0 - POSE_ROOM) - rx0;
         if (allowed < st.el.offsetWidth) st.el.style.width = Math.max(300, Math.floor(allowed)) + 'px';
@@ -246,10 +247,10 @@
         if (pc) { left = cx - 95 * k - w; top = cy - h / 2 - 20; side = 'L'; }                  // PC:丸の左となり
         else { left = (W - w) / 2; top = cy - r - 24 - h; side = 'above'; }                      // スマホ:丸の上
       } else if (st.work && pc && clear) {                 // PC:作品のカードは、丸の反対側の「半分」に広げる(丸が左なら右半分、右なら左半分)。縦は丸の高さの中央
-        left = pinned; top = cy - h / 2; side = 'below';   // side='below' は猫のポーズ用(丸の上に出る)。カードは丸の反対側なので、ポーズとはかぶりません
+        left = pinned; top = cy - h / 2; side = 'below'; st.center = true;   // side='below' は猫のポーズ用(丸の上に出る)。カードは丸の反対側なので、ポーズとはかぶりません
         top = Math.max(8, Math.min(geo.H - h - 8, top));   // 地図の上下からはみ出さない
       } else if (st.big && pc && clear) {                  // PC:START・MEの大きいカードは、丸の反対側の端、丸と同じ高さ
-        left = pinned; top = cy - 40; side = onLeft ? 'R' : 'L';
+        left = pinned; top = cy - 40; side = onLeft ? 'R' : 'L'; st.center = true;
       } else if (st.work) {                                // 作品:丸のすぐ下(丸が左なら左端、右なら右端)
         left = onLeft ? rx0 : rx0 + Rw - w; top = cy + 30 * k; side = 'below';
       } else {                                             // START・ME(スマホ・細いPC):丸のすぐ下、中央
@@ -354,6 +355,25 @@
     kick();
   }
 
+  /* centerOpenCards:PCで開いているカードを、「いま見えている画面の縦の中央」に置く(横は、丸の反対側の端のまま)。
+     丸が画面の上や下の端にあっても、カードが見切れません。スクロールしても、開いている間は中央に付いてきます。
+     ヘッダーの下〜画面の下を「見えている範囲」として、その真ん中にカードの中心を合わせます(カードが高すぎるときは、上をそろえる) */
+  function centerOpenCards() {
+    if (!geo.pc) return;
+    var hdr = document.querySelector('.site-header'), top0 = hdr ? hdr.offsetHeight : 0, vh = window.innerHeight;
+    var mapTop = map.getBoundingClientRect().top;
+    STOPS.forEach(function (st) {
+      if (!st.center || !st.el.classList.contains('on')) return;
+      var h = st.el.offsetHeight, vpTop = Math.max(top0 + 8, (top0 + vh) / 2 - h / 2);   // 画面の中での、カードの上端
+      st.el.style.top = (vpTop - mapTop).toFixed(1) + 'px';
+    });
+  }
+  var centerQueued = false;
+  window.addEventListener('scroll', function () {      // スクロール中は、描き替えを1コマに1回までにする
+    if (centerQueued) return; centerQueued = true;
+    requestAnimationFrame(function () { centerQueued = false; centerOpenCards(); });
+  }, { passive: true });
+
   function refreshCards() {            // カードは、ホバー中なら先に出る。猫がポーズをとったときも出る
     var anyHov = STOPS.some(function (s) { return s.hov; });
     STOPS.forEach(function (st) {
@@ -361,6 +381,7 @@
       st.el.classList.toggle('on', !!st.hov || near);
       if (!canHover) setBleed(st, !!st.hov || near);       // タッチ操作の端末では、タップ中・猫が着いたときににじむ
     });
+    centerOpenCards();                                      // 開いたカードを、画面の縦の中央に置く
   }
   STOPS.forEach(function (st) {
     [st.hit, st.el].forEach(function (el) {

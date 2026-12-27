@@ -253,8 +253,8 @@
         top = Math.max(8, Math.min(geo.H - h - 8, top));   // 地図の上下からはみ出さない
       } else if (st.big && pc && clear) {                  // PC:START・MEの大きいカードは、丸の反対側の端、丸と同じ高さ
         left = pinned; top = cy - 40; side = onLeft ? 'R' : 'L'; st.center = true;
-      } else if (st.work) {                                // 作品:丸のすぐ下(丸が左なら左端、右なら右端)
-        left = onLeft ? rx0 : rx0 + Rw - w; top = cy + 30 * k; side = 'below';
+      } else if (st.work) {                                // スマホの作品:丸のすぐ下に、画面の中央にそろえて広げる(自己紹介のカードと同じ)
+        left = (W - w) / 2; top = cy + 30 * k; side = 'below';
       } else {                                             // START・ME(スマホ・細いPC):丸のすぐ下、中央
         left = (W - w) / 2; top = cy + r + (st.kind === 'profile' ? 8 : 39); side = 'below';
       }

@@ -80,9 +80,9 @@ body {
 .card--hero .card__no { font-size: 18px; margin-bottom: 8px; }
 .card--hero .card__txt { line-height: 1.6; }   /* スマホ:ようこそのカードを少し低くして、下の丸(ME)にかぶらないように */
 /* 作品のカード:サムネイル(見切れない)+ 題名 + 一言 + 情報(使用ツール・制作期間・目的・ターゲット)。
-   スマホは丸の下に出すので、情報が読めるように、幅を広げています(画面の幅の56%。これより広いと、隣の丸にかぶります) */
-.card--work { width: 56%; }
-.card__info { margin: 0 0 10px; display: grid; gap: 5px; }
+   スマホは丸の真下に出し、自己紹介と同じ幅(画面の幅の87.2%=340px)に広げます */
+.card--work { width: 87.2%; }   /* スマホ:作品のカードも、自己紹介と同じ幅(Figma:340px)で、丸の真下に広げます */
+.card__info { margin: 0 0 10px; display: grid; gap: 10px; }   /* 情報の行と行のあいだ:10px(Figma。これまで5px) */
 .card__row { display: grid; grid-template-columns: 5.6em 1fr; gap: 6px; align-items: baseline; }
 .card__info dt {
   font-size: 10px; font-weight: 700; letter-spacing: .04em; line-height: 1.7;
@@ -180,4 +180,14 @@ body {
 @media (min-width: 700px) {
   .card .card__no, .card--work .card__no, .card--lead .card__no, .card--hero .card__no { font-size: clamp(18px, 1.875vw, 27px); }
   .stop-num { letter-spacing: .08em; }   /* 〇の番号の字間(Figma:8%) */
+}
+
+/* ---- スマホ:作品カードのサムネ(Figma:台は312×95pxの横長で、画像は見切れずに中央) ----
+   画像は、台の中におさまる大きさにそろえます(object-fit: contain=縦横の比率を保ったまま、枠の中に収める)。
+   縦長のWORK 07だけは、台の高さを画像に合わせて伸ばします。 */
+@media (max-width: 699px) {
+  .card--work .card__thumbbox { aspect-ratio: 312 / 95; align-items: center; padding: 0; }
+  .card--work .card__thumb { width: 96.8%; height: 93.4%; object-fit: contain; border-radius: 0; }
+  .card--work .card__thumbbox--auto { aspect-ratio: auto; padding: 3px 0; }
+  .card--work .card__thumbbox--auto .card__thumb { width: 90%; height: auto; object-fit: fill; border-radius: 2px; }
 }

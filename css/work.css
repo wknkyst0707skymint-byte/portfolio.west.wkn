@@ -146,7 +146,7 @@ p { margin: 0; }
 @media (max-width: 699px) {
   body { font-size: 14px; }
   .work { margin: 0 20px; padding-bottom: 96px; }   /* スマホ:ヘッダーと同じ左右20px */
-  .work-header__title { font-size: 20px; }
+  .work-header__title { font-size: 23px; }   /* スマホの題名:23px(Figma。これまで20px) */
   .work-intro { grid-template-columns: 1fr; }
   .figure--panel { padding: 8px; }
   .overview { margin-top: 40px; }
@@ -201,4 +201,21 @@ html.lightbox-open { overflow: hidden; }            /* 拡大中は、うしろ�
   position: fixed; top: 12px; right: 12px; width: 44px; height: 44px;   /* 指で押しやすい大きさ(44px) */
   border: 0; border-radius: 50%; background: rgba(255, 255, 255, .9); color: var(--ink);
   font-size: 26px; line-height: 1; cursor: pointer;
+}
+
+/* =====================================================================
+   PC(700px以上)の文字の大きさ(Figma:WORK 01 のPC版に合わせた、全作品ページ共通の設定)
+   スマホは、上にある今までの大きさのままです。数字を変えると、その部分の文字の大きさが変わります。
+   行の高さ(line-height)は、Figmaの行の高さに近い比率にしてあります。
+   ===================================================================== */
+@media (min-width: 700px) {
+  body { font-size: 18px; line-height: 1.6; }                                    /* 本文・制作概要の項目:18px(これまで14px) */
+  .work-header__no { font-size: 24px; }                                          /* 題名の上の「WORK 01」:24px(NATS) */
+  .work-header__title { font-size: 36px; line-height: 1; }                        /* 題名:36px(これまで22px) */
+  .block__heading { font-size: 20px; line-height: 1.2; }                          /* 小見出し(制作概要・依頼背景など):20px(これまで16px) */
+  .step__marker { font-size: 19px; }                                             /* 番号の丸の数字:19px(これまで17px) */
+  .point__heading { font-size: 17px; }                                           /* 緑の点つきの小見出し:17px(これまで14px) */
+  .compare-table { font-size: 18px; }                                            /* 比較の表:18px(これまで14px) */
+  .pill { font-size: 16px; }                                                     /* 「朝」「夜」などの丸いラベル:16px(これまで13px) */
+  .back-link { font-size: 16px; }                                                /* 「← 散歩にもどる」ボタン:16px(これまで14px) */
 }

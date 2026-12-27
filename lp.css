@@ -69,11 +69,12 @@ body {
 .card--hero { width: 74.4%; }
 .card--profile { width: 87.2%; }
 .card--contact { width: 66.7%; }
-/* 自己紹介カードのイラスト:カードの右上に置き(float:right)、題名と文章がそのまわりを回りこむ。
-   display:flow-root は「回りこみを、このカードの中でおさめる」指定。幅の数字(スマホ72px)を大きくすると、イラストが大きくなります */
+/* 自己紹介カード:上の段は「左=番号と題名」「右=イラスト」の横ならび。題名はイラストの縦の中央にそろえます(Figmaと同じ)。
+   その下に、文章をカードの幅いっぱいに書きます。イラストの幅(スマホ72px)を大きくすると、イラストが大きくなります */
 .card--profile { display: flow-root; }
-.card__avatar { float: right; display: block; width: 72px; height: auto; margin: 0 0 6px 12px; }
-.card--profile .card__txt { clear: both; }   /* 文章は、題名とイラストの下から、カードの幅いっぱいに書く */
+.card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 8px; }
+.card__headtxt { min-width: 0; }
+.card__avatar { display: block; flex: none; width: 72px; height: auto; margin: 0; }
 .card--hero .card__ttl { font-size: 22px; letter-spacing: .08em; }
 /* WELCOMEカード:題名はなく、「WELCOME」が大きな見出しになる(Figma:24px・字間12%・うすめの色)。スマホは18px */
 .card--hero .card__no { font-size: 18px; margin-bottom: 8px; }
@@ -124,7 +125,10 @@ body {
   .card--lead .card__ttl { font-size: clamp(24px, 2.5vw, 36px); line-height: 1.3; letter-spacing: .08em; margin-bottom: 10px; }
   .card--lead .card__txt { font-size: clamp(15px, 1.4vw, 20px); line-height: 1.65; margin-bottom: 0; }
   .card--hero .card__ttl, .card--profile .card__ttl { letter-spacing: .08em; }
-  .card__avatar { width: clamp(90px, 9.4vw, 135px); margin: 0 0 12px 18px; }   /* PC:画面の幅に合わせて大きくなる(1280pxで120px) */
+  .card__avatar { width: clamp(90px, 9.4vw, 135px); }   /* PC:画面の幅に合わせて大きくなる(1280pxで120px) */
+  .card__head { gap: 18px; margin-bottom: 28px; }   /* PC:見出しの段と文章のあいだ(Figma:28px) */
+  .card__headtxt .card__no { margin-bottom: 10px; }   /* PC:番号と題名のあいだ(Figma:10px) */
+  .card__headtxt .card__ttl { margin-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

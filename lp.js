@@ -101,10 +101,12 @@
     var el = document.createElement('article');   // カード1枚は、それだけで意味が分かるまとまりなので <article>
     el.className = 'card' + (st.big ? ' card--big' : '') + (st.work ? ' card--work' : '') + (st.kind === 'hero' || st.kind === 'profile' ? ' card--lead' : '') + (st.kind ? ' card--' + st.kind : '');
     el.id = 'stop-' + i;
+    // 見出し部分(番号+題名)。自己紹介カードは、左に見出し・右にイラストを横にならべ(.card__head)、見出しをイラストの縦の中央にそろえる
+    var head = '<p class="card__no">' + st.no + '</p>' + (st.ttl ? '<h2 class="card__ttl">' + st.ttl + '</h2>' : '');   // ttl(題名)が空のカード(WELCOME)は、題名を出さない
+    if (st.avatar) head = '<div class="card__head"><div class="card__headtxt">' + head + '</div><img class="card__avatar" src="' + st.avatar + '" alt="ピースサインで笑う女性のイラスト" width="420" height="505" decoding="async"></div>';
     el.innerHTML =
-      (st.avatar ? '<img class="card__avatar" src="' + st.avatar + '" alt="ピースサインで笑う女性のイラスト" width="420" height="505" decoding="async">' : '') +   // 自己紹介カードのイラスト(右上に置き、文章がそのまわりを回りこみます)
       (st.thumb ? '<div class="card__thumbbox' + (st.thumb[3] ? ' card__thumbbox--auto' : '') + '"><img class="card__thumb" style="--tw:' + st.thumb[2] + '%" src="images-1/card-' + pad2(st.work) + '.jpg" alt="" width="' + st.thumb[0] + '" height="' + st.thumb[1] + '" decoding="async"></div>' : '') +   // 薄い緑の台(card__thumbbox)の上に、画像を中央に置く。--tw=PCでの画像の幅(台の幅に対する%)   // 画像の縦横を先に伝えて、読み込み中もカードの高さが変わらないようにする
-      '<p class="card__no">' + st.no + '</p>' + (st.ttl ? '<h2 class="card__ttl">' + st.ttl + '</h2>' : '') + '<p class="card__txt">' + st.txt + '</p>' +   // ttl(題名)が空のカード(WELCOME)は、題名を出さない
+      head + '<p class="card__txt">' + st.txt + '</p>' +   // ttl(題名)が空のカード(WELCOME)は、題名を出さない
       (st.info ? '<dl class="card__info">' + st.info.map(function (r) { return '<div class="card__row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' : '') +   // 使用ツール・制作期間・目的・ターゲット
       (st.work ? '<a class="card__more" href="work' + pad2(st.work) + '.html">くわしく見る →</a>' : '');
     cardsBox.appendChild(el); st.el = el;

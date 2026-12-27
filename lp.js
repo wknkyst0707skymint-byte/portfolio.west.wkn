@@ -30,7 +30,7 @@
   var REGION_MAX = 1300;     // PC:道とカードを並べる範囲の最大幅(px)。大きくすると、広い画面でも道が左右に広がります
   var SP_REGION = 0.7;       // スマホ:道とカードを並べる範囲は、画面の幅の何割か(Figmaのスマホ版:390pxのうち273px=0.7)。左右に残りの余白は、景色になります
   var PC_STRETCH = 1.27;     // PC:道の左右のゆれ幅を、スマホの何倍にするか(1にすると、スマホと同じ形)
-  var DOT_FX = { pc: { L: 0.128, R: 0.899 }, sp: { L: 0.114, R: 0.883 } };   // 作品の丸の横位置(範囲の幅に対する割合。左の丸 L / 右の丸 R)
+  var DOT_FX = { pc: { L: 0.0383, R: 0.9617 }, sp: { L: 0.114, R: 0.883 } };   // 作品の丸の横位置(範囲の幅に対する割合。左の丸 L / 右の丸 R)
   var svgEl = document.getElementById('svg');
   function isPC() { return window.matchMedia('(min-width: 700px)').matches; }   // lp.css の @media (min-width: 700px) と同じ条件
   function scale() { return Math.min(map.clientWidth, MAP_MAX) / 400; }         // 1目盛りが、画面の何pxか
@@ -157,12 +157,12 @@
     rand = rng(11);
 
     STOPS.forEach(function (st) {
-      st.rpx = pc && st.big ? 40 : pc ? 21 : 15.5;                      // 丸の半径(px)。PCは、最初の3つ(START・ME・01)だけ大きい
+      st.rpx = pc ? 40 : 15.5;                                          // 丸の半径(px)。PCは全部の丸が同じ大きさ(Figma:直径80px)、スマホは15.5px
       st.r = st.rpx / k;
       if (st.bend != null) {            // 枝道:本道の曲がり角から、横へ分かれて、作品の丸へ(丸は、範囲の左右の端に近い所)
         var J = main.samples[nearestIdx(main.samples, pts[st.bend][0], pts[st.bend][1])];
         var left = P[st.bend][0] < 200;
-        st.at = [X(left ? fxs.L : fxs.R), Math.round(J.y + (pc && st.big ? 48 : 34))];
+        st.at = [X(left ? fxs.L : fxs.R), Math.round(J.y + (pc ? 48 : 34))];
         var dx = st.at[0] - J.x, dy = st.at[1] - J.y;
         var el = document.createElementNS(NS, 'path');
         el.setAttribute('class', 'branch');
@@ -177,7 +177,7 @@
       // 丸と番号(番号の文字は、丸の大きさに合わせる。3文字以上の START / MAIL は小さめ)
       st.dot.setAttribute('cx', st.at[0]); st.dot.setAttribute('cy', st.at[1]); st.dot.setAttribute('r', st.r.toFixed(2));
       st.num.setAttribute('x', st.at[0]); st.num.setAttribute('y', st.at[1]);
-      var fpx = (pc ? (st.big ? 24 : 14.3) : 10.7) * (st.tag.length > 2 ? 0.74 : 1);
+      var fpx = pc ? 24 * (st.tag === 'MAIL' ? 0.83 : st.tag.length > 2 ? 0.75 : 1) : 10.7 * (st.tag.length > 2 ? 0.74 : 1);   // 番号の文字:PCは24px(START 18px・MAIL 20px)、スマホは10.7px
       st.num.style.fontSize = (fpx / k).toFixed(2) + 'px';
     });
     // 反応エリア(見えない円):丸の半径の HIT_SCALE 倍。ただし、いちばん近い丸との距離の半分までに収めて、隣の反応エリアと重ならないようにする

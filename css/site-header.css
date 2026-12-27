@@ -20,15 +20,16 @@
 }
 .site-header__name {
   color: var(--ink); text-decoration: none;
-  font-weight: 700; font-size: 20px; letter-spacing: .04em;
+  font-weight: 700; letter-spacing: .04em; line-height: 1.2;
+  font-size: clamp(26px, 5vw, 64px);   /* サイト名の大きさ。1280px幅のとき64px(5vw)で、画面が狭いと小さくなります。数字を変えると大きさが変わります */
 }
 
 /* ---- 作品一覧(アコーディオン) ---- */
 .works-menu { position: relative; }
 .works-menu__button {
-  font: 400 11px "Noto Sans JP", sans-serif; color: var(--ink);   /* ボタンの文字の大きさ(前は16px)。数字を変えると大きさが変わります */
-  padding: 4px 10px; border: 1px solid rgba(38, 52, 63, .35); border-radius: 999px;
-  background: #fff; cursor: pointer;
+  font: 400 clamp(14px, 2.5vw, 32px) / 1.2 "Noto Sans JP", sans-serif; color: var(--ink);   /* ボタンの文字の大きさ。1280px幅のとき32px(2.5vw)。サイト名の半分の比率 */
+  padding: .28em .53em; border: 1px solid rgba(38, 52, 63, .35); border-radius: 999px;     /* 枠の余白は文字の大きさ(em)に合わせています。文字が大きくなると、枠も同じ比率で広がります */
+  background: #fff; cursor: pointer; white-space: nowrap;
   transition: background-color .2s;
 }
 .works-menu:hover .works-menu__button,
@@ -65,8 +66,8 @@
 @media (max-width: 699px) {
   :root { --header-h: 52px; }
   .site-header { padding: 0 20px; }   /* スマホ:作品ページの左右の余白(20px)と、そろえる */
-  .site-header__name { font-size: 14px; }
-  .works-menu__button { font-size: 10px; padding: 3px 8px; }
+  .site-header__name { font-size: 13px; }                                  /* スマホのサイト名(Figmaの13px) */
+  .works-menu__button { font-size: 12px; padding: .58em .75em; }           /* スマホの「作品一覧」(Figmaの12px)。枠の余白も文字に合わせています */
   .works-menu__panel { width: min(300px, calc(100vw - 24px)); border-radius: 10px; }
   .works-menu__link { padding: 8px 14px; font-size: 12px; gap: 10px; }
   .works-menu__no { font-size: 10px; }

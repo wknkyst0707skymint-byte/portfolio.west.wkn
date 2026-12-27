@@ -207,8 +207,8 @@ body {
   .card__close {
     display: grid; place-items: center; position: absolute; top: -12px; right: -8px; z-index: 2;
     width: 30px; height: 30px; padding: 0; border-radius: 50%;
-    background: #fff; border: 1px solid rgba(38, 52, 63, .3); box-shadow: 0 2px 8px rgba(38, 52, 63, .18);
-    color: var(--ink); font: 400 20px/1 "Noto Sans JP", sans-serif; cursor: pointer;
+    background: #fff; border: 1px solid rgba(38, 52, 63, .15); box-shadow: 0 2px 8px rgba(38, 52, 63, .12);   /* 丸の枠・影も、うすめ */
+    color: #aeb6bc; font: 400 20px/1 "Noto Sans JP", sans-serif; cursor: pointer;   /* 「×」の色:うすいグレー。濃くしたいときは、#aeb6bc を暗い色(例:#8a949b)に */
   }
   .card__close::before { content: ""; position: absolute; inset: -6px; }
 }

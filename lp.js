@@ -83,9 +83,9 @@
     { bend: 7,  tag: '02', work: 2, png: true, thumb: [771,310,85.1], no: 'WORK 02', ttl: 'ヒューマンアカデミー 友達紹介カード', txt: '', info: [['使用ツール', 'Canva'], ['制作期間', '1日(実働 約5時間)'], ['目的', '正規品ができるまでの代替として使える、紹介カード'], ['ターゲット', '紹介制度を利用する受講生(社会人)']] },
     { bend: 9,  tag: '03', work: 3, thumb: [771,308,85.6], no: 'WORK 03', ttl: 'キャリアコンサルタント養成講座 バナー', txt: '', info: [['使用ツール', 'Illustrator、Gemini(壁打ち、構成案)'], ['制作期間', '4日(実働 約15時間)'], ['目的', '「朝・夜・終日」のコースを、一目で見分けられるバナー'], ['ターゲット', '30〜40代女性(コースごとにペルソナを設定)']] },
     { bend: 11, tag: '04', work: 4, thumb: [771,194,96.8], no: 'WORK 04', ttl: '掲示板ラベル', txt: '', info: [['使用ツール', 'Illustrator、Gemini(画像生成)'], ['制作期間', '1日(実働 約4時間)'], ['目的', '通路の掲示板が「ここは掲示板だ」と一目で分かるラベル'], ['ターゲット', '校舎を利用する受講生、来校者(社会人)']] },
-    { bend: 13, tag: '05', work: 5, png: true, thumb: [729,217,96.8], no: 'WORK 05', ttl: '名刺掲載用写真のレタッチ、差し替え', txt: '', info: [['使用ツール', 'Photoshop、Illustrator'], ['制作期間', '3日(実働 約10時間)'], ['目的', '最新の艇で顔が見える写真への差し替え(名刺のデザインは変えない)'], ['ターゲット', '名刺を受け取る他のカヌー選手、スポンサー']] },
+    { bend: 13, tag: '05', work: 5, png: true, thumb: [1368,512,100], no: 'WORK 05', ttl: '名刺掲載用写真のレタッチ、差し替え', txt: '', info: [['使用ツール', 'Photoshop、Illustrator'], ['制作期間', '3日(実働 約10時間)'], ['目的', '最新の艇で顔が見える写真への差し替え(名刺のデザインは変えない)'], ['ターゲット', '名刺を受け取る他のカヌー選手、スポンサー']] },
     { bend: 15, tag: '06', work: 6, png: true, thumb: [771,318,82.9], no: 'WORK 06', ttl: 'SNS運用', txt: '', info: [['使用ツール', 'Canva、ChatGPT、Gemini(企画の壁打ち)'], ['制作期間', '2026年1月中旬〜現在(1投稿あたり1〜2時間)'], ['目的', '校舎があるメリットを伝え、ターゲットに響く発信をすること'], ['ターゲット', '20代後半女性(運用開始時に指定)']] },
-    { bend: 17, tag: '07', work: 7, thumb: [771,474,96.8,true], no: 'WORK 07', ttl: '校舎黒板作品・チラシ', txt: 'その他制作物' },
+    { bend: 17, tag: '07', work: 7, thumb: [1368,858,100,true], no: 'WORK 07', ttl: '校舎黒板作品・チラシ', txt: 'その他制作物' },
     { pi: 19, tag: 'MAIL', kind: 'contact', no: 'CONTACT', ttl: 'お問い合わせ', txt: '<a href="mailto:kaya.nishihara7@gmail.com">kaya.nishihara7@gmail.com</a>' }
   ];
   var branchesG = document.getElementById('branches'), stopsG = document.getElementById('stops'), bleedsG = document.getElementById('bleeds');

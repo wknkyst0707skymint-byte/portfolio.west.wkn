@@ -30,6 +30,7 @@
   var REGION_MAX = 1300;     // PC:道とカードを並べる範囲の最大幅(px)。大きくすると、広い画面でも道が左右に広がります
   var SP_REGION = 0.7;       // スマホ:道とカードを並べる範囲は、画面の幅の何割か(Figmaのスマホ版:390pxのうち273px=0.7)。左右に残りの余白は、景色になります
   var PC_STRETCH = 1.27;     // PC:道の左右のゆれ幅を、スマホの何倍にするか(1にすると、スマホと同じ形)
+  var SP_NUM_PX = { START: 12, ME: 13, MAIL: 15 };   // スマホの、丸の中の文字の大きさ(px)。ここに書いていない作品の番号(01〜07)は16px
   var DOT_FX = { pc: { L: 0.0383, R: 0.9617 }, sp: { L: 0.114, R: 0.883 } };   // 作品の丸の横位置(範囲の幅に対する割合。左の丸 L / 右の丸 R)
   var svgEl = document.getElementById('svg');
   function isPC() { return window.matchMedia('(min-width: 700px)').matches; }   // lp.css の @media (min-width: 700px) と同じ条件
@@ -159,7 +160,7 @@
     rand = rng(11);
 
     STOPS.forEach(function (st) {
-      st.rpx = pc ? 40 : 15.5;                                          // 丸の半径(px)。PCは全部の丸が同じ大きさ(Figma:直径80px)、スマホは15.5px
+      st.rpx = pc ? 40 : (st.tag === 'MAIL' ? 22.5 : 20);                  // 丸の半径(px)。PCは全部の丸が同じ大きさ(Figma:直径80px)。スマホは直径40px(MAILだけ45px)
       st.r = st.rpx / k;
       if (st.bend != null) {            // 枝道:本道の曲がり角から、横へ分かれて、作品の丸へ(丸は、範囲の左右の端に近い所)
         var J = main.samples[nearestIdx(main.samples, pts[st.bend][0], pts[st.bend][1])];
@@ -179,7 +180,8 @@
       // 丸と番号(番号の文字は、丸の大きさに合わせる。3文字以上の START / MAIL は小さめ)
       st.dot.setAttribute('cx', st.at[0]); st.dot.setAttribute('cy', st.at[1]); st.dot.setAttribute('r', st.r.toFixed(2));
       st.num.setAttribute('x', st.at[0]); st.num.setAttribute('y', st.at[1]);
-      var fpx = pc ? 32 * (st.tag.length > 2 ? 0.75 : 1) : 14.3 * (st.tag.length > 2 ? 0.74 : 1);   // 番号の文字(NATS):PCは32px(START・MAILは24px)、スマホは14.3px(START・MAILは10.6px)。数字を変えると大きさが変わります
+      var fpx = pc ? 32 * (st.tag.length > 2 ? 0.75 : 1) : (SP_NUM_PX[st.tag] || 16);   // 番号の文字(NATS):PCは32px(START・MAILは24px)。スマホは、番号が16px・START 12px・ME 13px・MAIL 15px(SP_NUM_PX)
+      st.num.style.letterSpacing = (pc || st.tag.length > 2) ? '.08em' : '.1em';   // 字間(Figma:8%、スマホの数字とMEは10%)
       st.num.style.fontSize = (fpx / k).toFixed(2) + 'px';
     });
     // 反応エリア(見えない円):丸の半径の HIT_SCALE 倍。ただし、いちばん近い丸との距離の半分までに収めて、隣の反応エリアと重ならないようにする
@@ -254,7 +256,7 @@
       } else if (st.big && pc && clear) {                  // PC:START・MEの大きいカードは、丸の反対側の端、丸と同じ高さ
         left = pinned; top = cy - 40; side = onLeft ? 'R' : 'L'; st.center = true;
       } else if (st.work) {                                // スマホの作品:丸のすぐ下に、画面の中央にそろえて広げる(自己紹介のカードと同じ)
-        left = (W - w) / 2; top = cy + 30 * k; side = 'below';
+        left = (W - w) / 2; top = cy + r + 14; side = 'below';
       } else {                                             // START・ME(スマホ・細いPC):丸のすぐ下、中央
         left = (W - w) / 2; top = cy + r + (st.kind === 'profile' ? 8 : 39); side = 'below';
       }

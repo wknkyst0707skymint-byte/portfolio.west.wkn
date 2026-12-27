@@ -25,7 +25,7 @@ p { margin: 0; }
 
 /* ---- 題名 ---- */
 .work-header { margin-bottom: 24px; }
-.work-header__no { font-size: 12px; letter-spacing: .12em; opacity: .7; line-height: 1.4; margin-bottom: 6px; }
+.work-header__no { font-family: "NATS", "Noto Sans JP", sans-serif; font-size: 12px; letter-spacing: .12em; opacity: .7; line-height: 1.4; margin-bottom: 6px; }
 .work-header__title { margin: 0; font-size: 22px; line-height: 1.5; font-weight: 700; }   /* 題名の大きさ。スマホでは下で小さくします */
 
 /* ---- ヒーロー画像(ページの最初の大きな画像) ---- */

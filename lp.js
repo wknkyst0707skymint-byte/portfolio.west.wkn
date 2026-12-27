@@ -179,7 +179,7 @@
       // 丸と番号(番号の文字は、丸の大きさに合わせる。3文字以上の START / MAIL は小さめ)
       st.dot.setAttribute('cx', st.at[0]); st.dot.setAttribute('cy', st.at[1]); st.dot.setAttribute('r', st.r.toFixed(2));
       st.num.setAttribute('x', st.at[0]); st.num.setAttribute('y', st.at[1]);
-      var fpx = pc ? 24 * (st.tag === 'MAIL' ? 0.83 : st.tag.length > 2 ? 0.75 : 1) : 10.7 * (st.tag.length > 2 ? 0.74 : 1);   // 番号の文字:PCは24px(START 18px・MAIL 20px)、スマホは10.7px
+      var fpx = pc ? 32 * (st.tag.length > 2 ? 0.75 : 1) : 14.3 * (st.tag.length > 2 ? 0.74 : 1);   // 番号の文字(NATS):PCは32px(START・MAILは24px)、スマホは14.3px(START・MAILは10.6px)。数字を変えると大きさが変わります
       st.num.style.fontSize = (fpx / k).toFixed(2) + 'px';
     });
     // 反応エリア(見えない円):丸の半径の HIT_SCALE 倍。ただし、いちばん近い丸との距離の半分までに収めて、隣の反応エリアと重ならないようにする

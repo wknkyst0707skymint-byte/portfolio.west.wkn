@@ -41,7 +41,7 @@ body {
 .stop-hit { fill: transparent; cursor: pointer; }   /* 丸のまわりの、見えない反応エリア(丸の半径の3倍。lp.js の HIT_SCALE)。スマホでもタップしやすくします */
 
 .stop-dot { fill: #fff; stroke: var(--ink); stroke-width: 1.6; }
-.stop-num { font: 700 11px "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.stop-num { font: 400 11px "NATS", "Noto Sans JP", sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
 
 /* ---- カード ----
    .card は普段は透明(opacity:0)で、猫が着く・ホバーすると .on がついて表示されます。
@@ -169,4 +169,15 @@ body {
      押せる範囲は、見た目の文字よりまわりに広げています(::before の透明な箱。位置・見た目は変わりません) */
   .card.on a.card__more { pointer-events: auto; position: relative; }
   .card.on a.card__more::before { content: ""; position: absolute; inset: -16px -20px; }
+}
+
+/* ---- 見出しの小さな英字(WELCOME・PROFILE・WORK 01 など)の書体と大きさ(Figmaの更新) ----
+   書体はNATS。PCは24px(1280pxのとき)、スマホは18px。
+   下のほうに書いているのは、上にある「カードごとの大きさの指定」より後に読ませて、こちらを優先させるためです。 */
+.card .card__no, .card--work .card__no, .card--lead .card__no, .card--hero .card__no {
+  font-family: "NATS", "Noto Sans JP", sans-serif; font-weight: 400; font-size: 18px;
+}
+@media (min-width: 700px) {
+  .card .card__no, .card--work .card__no, .card--lead .card__no, .card--hero .card__no { font-size: clamp(18px, 1.875vw, 27px); }
+  .stop-num { letter-spacing: .08em; }   /* 〇の番号の字間(Figma:8%) */
 }

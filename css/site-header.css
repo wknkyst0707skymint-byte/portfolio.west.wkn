@@ -20,7 +20,8 @@
 }
 .site-header__name {
   color: var(--ink); text-decoration: none;
-  font-weight: 700; letter-spacing: .04em; line-height: 1.2;
+  font-family: "Nerko One", "Noto Sans JP", sans-serif;   /* サイト名の書体(手書き風)。Nerko One には太字がないので、太さは400(標準)にします */
+  font-weight: 400; letter-spacing: .04em; line-height: 1.2;
   font-size: clamp(26px, 5vw, 64px);   /* サイト名の大きさ。1280px幅のとき64px(5vw)で、画面が狭いと小さくなります。数字を変えると大きさが変わります */
 }
 
@@ -86,12 +87,12 @@
   background: #fff; border: 1.5px solid var(--green);
   box-shadow: 0 4px 12px rgba(38, 52, 63, .12);
   color: var(--ink); text-decoration: none;
-  font: 700 10px "Noto Sans JP", sans-serif; letter-spacing: .05em;
+  font: 400 10px "NATS", "Noto Sans JP", sans-serif; letter-spacing: .05em;   /* TOPの書体はNATS */
 }
 .page-top__icon { width: 8px; height: 8px; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); transform: rotate(45deg); margin-top: 4px; }  /* 上向きの「^」 */
 .page-top:hover { background: var(--mint); }
 @media (max-width: 699px) {
-  .page-top { right: 16px; bottom: 32px; width: 44px; height: 44px; font-size: 8px; }
+  .page-top { right: 16px; bottom: 32px; width: 44px; height: 44px; font-size: 10.7px; }   /* スマホ:PCの24pxに合わせて10.7px */
   .page-top__icon { width: 7px; height: 7px; }
 }
 
@@ -106,6 +107,6 @@
     width: calc(var(--btn-base) * 5.072); height: calc(var(--btn-base) * 1.759);   /* 枠:1280pxで162×56px(そのまま) */
     padding: 0; display: inline-flex; align-items: center; justify-content: center;
   }
-  .page-top { width: 80px; height: 80px; font-size: 18px; gap: 4px; }
+  .page-top { width: 80px; height: 80px; font-size: 24px; gap: 4px; }   /* TOPの文字:24px(NATS) */
   .page-top__icon { width: 12px; height: 12px; margin-top: 6px; }   /* 上向きの「^」も、ボタンに合わせて少し大きく */
 }

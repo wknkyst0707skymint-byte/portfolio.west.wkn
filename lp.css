@@ -198,3 +198,17 @@ body {
   .card { transform-origin: 50% 0; transform: translateY(-10px) scaleY(.85); transition: opacity .35s, transform .35s; }
   .card.on { transform: none; }
 }
+
+/* ---- スマホ:カードの「×」(閉じるボタン) ----
+   カードの右上の角に、はみ出すように置きます(中の文字や画像にかぶらないため)。PCでは出しません。
+   ::before は、見えない押せる範囲(円の外へ6pxずつ)。小さい×でも、指で押しやすくします。 */
+.card__close { display: none; }
+@media (max-width: 699px) {
+  .card__close {
+    display: grid; place-items: center; position: absolute; top: -12px; right: -8px; z-index: 2;
+    width: 30px; height: 30px; padding: 0; border-radius: 50%;
+    background: #fff; border: 1px solid rgba(38, 52, 63, .3); box-shadow: 0 2px 8px rgba(38, 52, 63, .18);
+    color: var(--ink); font: 400 20px/1 "Noto Sans JP", sans-serif; cursor: pointer;
+  }
+  .card__close::before { content: ""; position: absolute; inset: -6px; }
+}

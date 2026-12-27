@@ -110,6 +110,11 @@
       head + '<p class="card__txt">' + st.txt + '</p>' +   // ttl(題名)が空のカード(WELCOME)は、題名を出さない
       (st.info ? '<dl class="card__info">' + st.info.map(function (r) { return '<div class="card__row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>' : '') +   // 使用ツール・制作期間・目的・ターゲット
       (st.work ? '<a class="card__more" href="work' + pad2(st.work) + '.html">くわしく見る →</a>' : '');
+    // スマホ用の「×」(閉じるボタン)。PCでは CSS で隠しています
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button'; closeBtn.className = 'card__close'; closeBtn.setAttribute('aria-label', 'カードを閉じる'); closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', function (e) { e.stopPropagation(); closeCard(st); });   // 押したら、このカードをしまう
+    el.appendChild(closeBtn);
     cardsBox.appendChild(el); st.el = el;
   });
 

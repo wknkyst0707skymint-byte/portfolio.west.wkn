@@ -94,3 +94,18 @@
   .page-top { right: 16px; bottom: 32px; width: 44px; height: 44px; font-size: 8px; }
   .page-top__icon { width: 7px; height: 7px; }
 }
+
+/* ---- PC(700px以上)の調整 -----------------------------------------------------------
+   ■「作品一覧」ボタン:枠の大きさは今までのまま(1280pxで 162×56px)、文字だけ 32px → 26px(1280pxのとき)。
+     枠の大きさは「もとの文字の大きさ(--btn-base)」を基準にして、画面幅に合わせて変わります。文字は枠の中央に置きます。
+   ■「TOP」ボタン:80×80px、文字18px(スマホは上の @media で、これまでの大きさのまま) */
+@media (min-width: 700px) {
+  .works-menu { --btn-base: clamp(14px, 2.5vw, 32px); }   /* 枠の大きさのもとになる数字(これまでの文字の大きさ) */
+  .works-menu__button {
+    font-size: calc(var(--btn-base) * 0.8125);            /* 0.8125 = 26 ÷ 32。1280pxで26px。数字を変えると文字の大きさが変わります */
+    width: calc(var(--btn-base) * 5.072); height: calc(var(--btn-base) * 1.759);   /* 枠:1280pxで162×56px(そのまま) */
+    padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .page-top { width: 80px; height: 80px; font-size: 18px; gap: 4px; }
+  .page-top__icon { width: 12px; height: 12px; margin-top: 6px; }   /* 上向きの「^」も、ボタンに合わせて少し大きく */
+}

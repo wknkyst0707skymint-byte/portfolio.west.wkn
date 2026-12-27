@@ -23,9 +23,9 @@
      SVGの「1目盛り」は、画面の k px です。k は、幅520px相当(MAP_MAX)で止まります。
        PC(幅700px以上):k は 1.3 で固定 / スマホ:k = 地図の幅 ÷ 400(画面が細いほど小さくなる)
      道・丸・カードを並べる「範囲」は、PCでは最大 REGION_MAX px、スマホでは画面の幅の SP_REGION 割。範囲は中央に置き、その外側は景色だけになります。 */
-  var LEAVE_MS = 700;    // PC:丸から離れてカードが閉じるまでの待ち時間(ms)。反対側のカードまでマウスを動かす間、開いたままにします
+  var LEAVE_MS = 150;    // PC:丸(・ポーズの猫)からマウスが外れて、カードが閉じるまでの待ち時間(ms)。ちらつき防止の、ごく短い時間です。0にするとすぐ閉じます
   var POSE_ROOM = 175;   // PC:丸の中心から、カードまで空けておく横の距離(px)。猫のポーズがここに入ります
-  var HIT_SCALE = 3;     // 丸のまわりの反応エリアの大きさ(丸の半径の何倍か)。数字を大きくすると、遠くからでも反応します
+  var HIT_SCALE = 1.3;   // 丸のまわりの反応エリアの大きさ(丸の半径の何倍か)。1.3 = 丸より一回り大きい範囲。数字を大きくすると、遠くからでも反応します
   var MAP_MAX = 520;
   var REGION_MAX = 1300;     // PC:道とカードを並べる範囲の最大幅(px)。大きくすると、広い画面でも道が左右に広がります
   var SP_REGION = 0.7;       // スマホ:道とカードを並べる範囲は、画面の幅の何割か(Figmaのスマホ版:390pxのうち273px=0.7)。左右に残りの余白は、景色になります
@@ -379,7 +379,7 @@
   function refreshCards() {            // カードは、ホバー中なら先に出る。猫がポーズをとったときも出る
     var anyHov = STOPS.some(function (s) { return s.hov; });
     STOPS.forEach(function (st) {
-      var near = !anyHov && (posedFor === st || (!st.work && S.pid === 0 && !S.legs.length && Math.abs(S.s - st.s) < 150));
+      var near = !anyHov && ((posedFor === st && !canHover) || (!st.work && S.pid === 0 && !S.legs.length && Math.abs(S.s - st.s) < 150));
       st.el.classList.toggle('on', !!st.hov || near);
       if (!canHover) setBleed(st, !!st.hov || near);       // タッチ操作の端末では、タップ中・猫が着いたときににじむ
     });

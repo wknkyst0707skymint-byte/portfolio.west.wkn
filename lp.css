@@ -98,7 +98,7 @@ body {
      画面が広いほど太くなり、3つめの数字で止まります。数字を大きくすると、カードが太くなります。 */
   .card { width: clamp(300px, 32.3vw, 480px); padding: 14px 14px 16px; }
   .card--big { width: clamp(360px, 40.8vw, 600px); }          /* 最初の3枚(ようこそ・自己紹介・WORK 01) */
-  .card--work { width: clamp(360px, 55.6vw, 818px); }         /* 作品のカード:丸の反対側に広がる幅(1280pxのとき712px。Figmaの WORK 01 カード)。数字を大きくすると、もっと広がります */
+  .card--work { width: clamp(420px, 62.2vw, 902px); padding: 28px 56px; }   /* 作品のカード:丸の反対側に広がる幅(1280pxのとき796px)。内側の余白は、上下28px・左右56px(「28px 56px」は「上下 左右」の順)。幅は、左右の余白が増えた分だけ広げてあり、中身の幅(684px)は変わりません。左右の余白を変えるときは、幅の数字も同じだけ足し引きしてください */
   .card__thumbbox { padding: 0; aspect-ratio: 684 / 256; align-items: center; }   /* PC:台の大きさは全作品で同じ(縦横比 684:256 = WORK 01 のサムネ)。画像は、見切れない範囲で大きく中央に */
   .card__thumbbox--auto { aspect-ratio: auto; padding: 11px 0; }   /* 縦長の画像(WORK 07):台の高さを、画像に合わせて伸ばす(見切れません) */
   .card__thumb { width: var(--tw, 65%); border-radius: 5px; }   /* PC:画像の幅は作品ごと(lp.js の thumb の3つめ)。台の上の中央に置く。見切れません */
@@ -165,4 +165,8 @@ body {
    スマホ・タッチ操作は対象外(カードの「くわしく見る」を、そのまま押せます) */
 @media (hover: hover) and (min-width: 700px) {
   .card.on:not(.card--contact) { pointer-events: none; }
+  /* 「くわしく見る」だけは押せる。丸からカードへマウスを動かしても、リンクの上にいる間はカードが開いたままになります。
+     押せる範囲は、見た目の文字よりまわりに広げています(::before の透明な箱。位置・見た目は変わりません) */
+  .card.on a.card__more { pointer-events: auto; position: relative; }
+  .card.on a.card__more::before { content: ""; position: absolute; inset: -16px -20px; }
 }

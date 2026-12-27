@@ -84,7 +84,7 @@
     { bend: 11, tag: '04', work: 4, thumb: [771,194,96.8], no: 'WORK 04', ttl: '掲示板ラベル', txt: '汽車が走る、掲示板ラベル', info: [['使用ツール', 'Illustrator、Gemini(画像生成)'], ['制作期間', '1日(実働 約4時間)'], ['目的', '通路の掲示板が「ここは掲示板だ」と一目で分かるラベル'], ['ターゲット', '校舎を利用する受講生、来校者(社会人)']] },
     { bend: 13, tag: '05', work: 5, thumb: [729,217,96.8], no: 'WORK 05', ttl: '名刺掲載用写真のレタッチ、差し替え', txt: 'カヌー選手の名刺に載せる写真の加工。', info: [['使用ツール', 'Photoshop、Illustrator'], ['制作期間', '3日(実働 約10時間)'], ['目的', '最新の艇で顔が見える写真への差し替え(名刺のデザインは変えない)'], ['ターゲット', '名刺を受け取る他のカヌー選手、スポンサー']] },
     { bend: 15, tag: '06', work: 6, thumb: [771,318,82.9], no: 'WORK 06', ttl: 'SNS運用', txt: '校舎のSNS投稿の企画・制作・運用。', info: [['使用ツール', 'Canva、ChatGPT、Gemini(企画の壁打ち)'], ['制作期間', '2026年1月中旬〜現在(1投稿あたり1〜2時間)'], ['目的', '校舎があるメリットを伝え、ターゲットに響く発信をすること'], ['ターゲット', '20代後半女性(運用開始時に指定)']] },
-    { bend: 17, tag: '07', work: 7, thumb: [771,474,96.8,true], no: 'その他', ttl: '校舎黒板作品・チラシ', txt: '黒板アートと、セミナー告知のチラシ。' },
+    { bend: 17, tag: '07', work: 7, thumb: [771,474,96.8,true], no: 'WORK 07', ttl: '校舎黒板作品・チラシ', txt: '黒板アートと、セミナー告知のチラシ。' },
     { pi: 19, tag: 'MAIL', kind: 'contact', no: 'CONTACT', ttl: 'お問い合わせ', txt: '<a href="mailto:kaya.nishihara7@gmail.com">kaya.nishihara7@gmail.com</a>' }
   ];
   var branchesG = document.getElementById('branches'), stopsG = document.getElementById('stops'), bleedsG = document.getElementById('bleeds');

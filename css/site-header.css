@@ -91,6 +91,7 @@
 }
 .page-top__icon { width: 8px; height: 8px; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); transform: rotate(45deg); margin-top: 4px; }  /* 上向きの「^」 */
 .page-top:hover { background: var(--mint); }
+.page-top__label { line-height: 1; }   /* 「TOP」の文字の上下の余分な空きをなくす(NATSは行の高さが大きく、矢印との間があいて見えていたため) */
 @media (max-width: 699px) {
   .page-top { right: 16px; bottom: 32px; width: 44px; height: 44px; font-size: 10.7px; }   /* スマホ:PCの24pxに合わせて10.7px */
   .page-top__icon { width: 7px; height: 7px; }
@@ -108,5 +109,5 @@
     padding: 0; display: inline-flex; align-items: center; justify-content: center;
   }
   .page-top { width: 80px; height: 80px; font-size: 24px; gap: 4px; }   /* TOPの文字:24px(NATS) */
-  .page-top__icon { width: 12px; height: 12px; margin-top: 6px; }   /* 上向きの「^」も、ボタンに合わせて少し大きく */
+  .page-top__icon { width: 12px; height: 12px; margin-top: 6px; margin-bottom: -6px; }   /* 上向きの「^」も、ボタンに合わせて少し大きく。margin-bottom のマイナス値で、矢印と「TOP」の間をつめています(数字を0に近づけると広がり、さらにマイナスにするとつまります) */
 }

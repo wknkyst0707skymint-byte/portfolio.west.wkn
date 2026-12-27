@@ -67,7 +67,7 @@
 @media (max-width: 699px) {
   :root { --header-h: 52px; }
   .site-header { padding: 0 20px; }   /* スマホ:作品ページの左右の余白(20px)と、そろえる */
-  .site-header__name { font-size: 13px; }                                  /* スマホのサイト名(Figmaの13px) */
+  .site-header__name { font-size: 20px; }                                  /* スマホのサイト名:20px(Figma。これまで13px) */
   .works-menu__button { font-size: 12px; padding: .58em .75em; }           /* スマホの「作品一覧」(Figmaの12px)。枠の余白も文字に合わせています */
   .works-menu__panel { width: min(300px, calc(100vw - 24px)); border-radius: 10px; }
   .works-menu__link { padding: 8px 14px; font-size: 12px; gap: 10px; }
@@ -109,5 +109,5 @@
     padding: 0; display: inline-flex; align-items: center; justify-content: center;
   }
   .page-top { width: 80px; height: 80px; font-size: 24px; gap: 4px; }   /* TOPの文字:24px(NATS) */
-  .page-top__icon { width: 12px; height: 12px; margin-top: 6px; margin-bottom: -6px; }   /* 上向きの「^」も、ボタンに合わせて少し大きく。margin-bottom のマイナス値で、矢印と「TOP」の間をつめています(数字を0に近づけると広がり、さらにマイナスにするとつまります) */
+  .page-top__icon { width: 12px; height: 12px; margin-top: 6px; margin-bottom: -4.8px; }   /* 上向きの「^」も、ボタンに合わせて少し大きく。margin-bottom のマイナス値で、矢印と「TOP」の間をつめています(0に近づけると広がり、マイナスを大きくするとつまります。いまは矢印と文字の見た目の間隔が約10px) */
 }

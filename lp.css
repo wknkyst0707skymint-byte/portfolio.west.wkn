@@ -191,3 +191,10 @@ body {
   .card--work .card__thumbbox--auto { aspect-ratio: auto; padding: 3px 0; }
   .card--work .card__thumbbox--auto .card__thumb { width: 90%; height: auto; object-fit: fill; border-radius: 2px; }
 }
+
+/* ---- スマホ:カードは、丸をもう一度タップすると、アコーディオンのように上へしまわれます ----
+   しまうときは、丸の側(上)を支点に、縦に縮みながら消えます。数字の .35s を大きくすると、ゆっくり動きます */
+@media (max-width: 699px) {
+  .card { transform-origin: 50% 0; transform: translateY(-10px) scaleY(.85); transition: opacity .35s, transform .35s; }
+  .card.on { transform: none; }
+}

@@ -353,6 +353,7 @@
   }
   function showWalk(i) { walkImgs.forEach(function (im, n) { im.classList.toggle('on', n === i); }); walkIdx = i; }
   function setTarget(st) {             // ホバー(タップ)した場所まで歩く
+    STOPS.forEach(function (o) { if (o !== st) o.dismissed = false; });   // 別の丸を選んだら、他のカードの「自分で閉じた」印を消す
     if (posing && st !== posedFor) endPose();
     tgtStop = st;
     if (posedFor !== st) S.legs = plan(S.pid, S.s, st);
@@ -381,7 +382,7 @@
   function refreshCards() {            // カードは、ホバー中なら先に出る。猫がポーズをとったときも出る
     var anyHov = STOPS.some(function (s) { return s.hov; });
     STOPS.forEach(function (st) {
-      var near = !anyHov && ((posedFor === st && !canHover) || (!st.work && S.pid === 0 && !S.legs.length && Math.abs(S.s - st.s) < 150));
+      var near = !anyHov && !st.dismissed && ((posedFor === st && !canHover) || (!st.work && S.pid === 0 && !S.legs.length && Math.abs(S.s - st.s) < 150));   // dismissed=スマホで、自分で閉じたカードは、猫が近くにいても開き直さない
       st.el.classList.toggle('on', !!st.hov || near);
       if (!canHover) setBleed(st, !!st.hov || near);       // タッチ操作の端末では、タップ中・猫が着いたときににじむ
     });
@@ -398,10 +399,21 @@
         st.off = setTimeout(function () { st.hov = false; setBleed(st, false); refreshCards(); }, st.work && geo.pc ? LEAVE_MS : 150);
       });
     });
+    // スマホ(タッチ):タップの直前に、カードが開いていたかを覚えておく(タップすると、マウスの「ホバー」も同時に起きてしまい、あとでは判別できないため)
+    st.hit.addEventListener('pointerdown', function () { st.wasOn = st.el.classList.contains('on'); });
     st.hit.addEventListener('click', function () {
+      if (!canHover && st.wasOn) { closeCard(st); return; }            // スマホ:開いているカードの丸をもう一度タップ → カードをしまう(アコーディオン)
+      if (!canHover) STOPS.forEach(function (o) { if (o !== st && o.el.classList.contains('on')) closeCard(o); });   // スマホ:ひとつ開いたら、ほかのカードはしまう
       if (st.work && (canHover || posedFor === st)) goWork(st.work);   // マウス操作のPCは、丸を押すとすぐ作品ページへ。タッチ操作は、猫が着いたあとで丸を押すと作品ページへ
-      else { st.hov = true; setBleed(st, true); setTarget(st); }
+      else { st.dismissed = false; st.hov = true; setBleed(st, true); setTarget(st); }
     });
+  });
+  // closeCard:カードをしまう(スマホ)。dismissed=自分で閉じた印(猫が近くにいても、開き直さない)
+  function closeCard(st) { clearTimeout(st.off); st.hov = false; st.dismissed = true; setBleed(st, false); refreshCards(); }
+  // スマホ:地図の何もない所をタップしても、開いているカードをしまう(カードの中・丸・ポーズの猫のタップは除く)
+  map.addEventListener('click', function (e) {
+    if (canHover || e.target.closest('.card, .stop-hit, #pose')) return;
+    STOPS.forEach(function (o) { if (o.el.classList.contains('on')) closeCard(o); });
   });
   // ポーズの猫の上にマウスがあるときも、その場所にいる扱い(丸の反応エリアから猫へ動かしても、カードが閉じない)
   poseImg.addEventListener('mouseenter', function () { if (posedFor) { clearTimeout(posedFor.off); posedFor.hov = true; setBleed(posedFor, true); refreshCards(); } });
